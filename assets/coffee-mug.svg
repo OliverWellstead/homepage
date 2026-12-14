@@ -1,0 +1,42 @@
+<!-- Front page mark — a steaming coffee mug on a coffee tile.
+     Used as this page's favicon and as the logo beside the name in the top
+     bar, so the tab and the header show the same thing.
+
+     The site is themed in two cups (Latte, Espresso), which is why the mark is
+     a mug: it says what the design system is called before you read a word of
+     it, and it still works as a mark for the projects that have nothing to do
+     with coffee.
+
+     The geometry is drawn on a 96 grid with a 5-unit stroke, so the cup reads
+     the same at 16px in a tab strip and at 28px in the header. Only stroke and
+     round caps are used — no gradients, no filters, nothing a favicon renderer
+     has to be clever about.
+
+     The presentation attributes are the Latte colours AND the fallback: they
+     are what a browser that ignores the media query (or the <style> element
+     entirely) renders, so the mark can never come out unpainted. The rule below
+     only ever overrides them. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="A steaming coffee mug">
+  <rect class="mark-tile" width="96" height="96" rx="22" fill="#8a5524" />
+  <g class="mark-glyph" fill="none" stroke="#f7efe4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Two curls of steam, clear of the rim. -->
+    <path d="M37 17c-4 4 4 6 0 10s-4 6 0 10" />
+    <path d="M51 17c-4 4 4 6 0 10s-4 6 0 10" />
+    <!-- Rim, then the cup: walls taper in slightly, with rounded bottom
+         corners so it sits like a mug rather than a bucket. -->
+    <path d="M22 45h44" />
+    <path d="M22 45 25 73a6 6 0 0 0 6 6h26a6 6 0 0 0 6-6L66 45" />
+    <!-- The handle, a wide C that closes onto the wall. At 16px this is what
+         still reads, so it is drawn generously. -->
+    <path d="M65 50c12 1.5 12 12.5 0 14" />
+  </g>
+  <!-- A tab is chrome, not a page: it has no access to the app's theme choice,
+       only to the OS preference, so that is what it follows — the same default
+       the app itself uses before anything is saved. -->
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .mark-tile { fill: #d69a5e; }
+      .mark-glyph { stroke: #2a1a0c; }
+    }
+  </style>
+</svg>

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Oliver Wellstead</title>
+<meta name="description" content="Who Oliver Wellstead is: a regional high-school student in Western Australia who designs, builds and tinkers — and what this page is for." />
+<meta name="color-scheme" content="light dark" />
+<!-- The browser chrome follows the theme: latte, espresso, and the OS decides
+     which. js/home.js rewrites both once the real theme is known. -->
+<meta name="theme-color" content="#f0e7db" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#17120f" media="(prefers-color-scheme: dark)" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="About — Oliver Wellstead" />
+<meta property="og:description" content="A regional high-school student in Western Australia who likes to tinker with technology — and the story behind this page." />
+<meta property="og:image" content="assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Personal Portfolio — Hello World, I'm Oliver." />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="assets/coffee-mug.svg" type="image/svg+xml" />
+<!-- Theme resolved BEFORE first paint (no Latte flash), from its own file so the
+     page can ship a strict `script-src 'self'` policy — see `_headers`. -->
+<script src="js/theme-boot.js"></script>
+<!-- The same stylesheet as the front page: the coffee palette (Latte default,
+     Espresso dark) followed by the component rules every page shares. -->
+<link rel="stylesheet" href="home.css" />
+</head>
+<body>
+
+<!-- ============ Icon set ============ -->
+<!-- Every glyph is a drawn vector, never an emoji: one inline sprite of
+     <symbol>s, stroke-only and painted with currentColor (see the `.ico` rules
+     in home.css), so the icons follow the active theme like any other text and
+     need no second copy for Espresso. Use one as:
+       <svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-name"></use></svg> -->
+<svg class="icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="ico-arrow" viewBox="0 0 24 24">
+    <path d="M4.5 12h14" />
+    <path d="M12.8 6.3 18.5 12l-5.7 5.7" />
+  </symbol>
+  <symbol id="ico-check" viewBox="0 0 24 24">
+    <path d="M4.8 12.6 9.6 17.4 19.2 6.8" />
+  </symbol>
+  <symbol id="ico-globe" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.6" />
+    <path d="M3.4 12h17.2" />
+    <path d="M12 3.4c2.5 2.7 3.7 5.7 3.7 8.6s-1.2 5.9-3.7 8.6c-2.5-2.7-3.7-5.7-3.7-8.6S9.5 6.1 12 3.4Z" />
+  </symbol>
+  <symbol id="ico-person" viewBox="0 0 24 24">
+    <circle cx="12" cy="8.4" r="3.7" />
+    <path d="M4.8 20.4c0-3.6 3.2-6.1 7.2-6.1s7.2 2.5 7.2 6.1" />
+  </symbol>
+  <symbol id="ico-moon" viewBox="0 0 24 24">
+    <path d="M20.5 14.6A8.8 8.8 0 0 1 9.4 3.5a8.8 8.8 0 1 0 11.1 11.1Z" />
+  </symbol>
+  <symbol id="ico-sun" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="4.2" />
+    <path d="M12 2.6v2.5M12 18.9v2.5M2.6 12h2.5M18.9 12h2.5M5.4 5.4 7.1 7.1M16.9 16.9l1.7 1.7M18.6 5.4 16.9 7.1M7.1 16.9l-1.7 1.7" />
+  </symbol>
+</svg>
+
+<!-- Slow light behind everything, and a film-grain overlay: both pure
+     decoration, so they are hidden from assistive tech and never take a click. -->
+<div class="atmosphere" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/coffee-mug.svg" width="26" height="26" alt="" />
+      <span>Personal Portfolio</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="about.html" aria-current="page">About</a>
+      <button class="themebtn" id="themeBtn" type="button" aria-pressed="false" title="Dark theme">
+        <svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-moon"></use></svg> Dark theme
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ About ============ -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <header class="page-intro">
+        <p class="eyebrow">Who I am</p>
+        <h1 class="page-title">About</h1>
+        <p class="lead">
+          The person behind the projects, what I'm working towards, and how the work
+          here is published.
+        </p>
+      </header>
+      <div class="cols">
+        <div class="panel">
+          <h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-person"></use></svg> About me</h3>
+          <p>
+            My name is <strong>Oliver Wellstead</strong>. I'm a high-school student in
+            regional Western Australia who likes to take technology apart and work out
+            how it goes back together — and then build my own version.
+          </p>
+          <p>
+            I'm following an ATAR pathway. My goal is to study engineering at university
+            and work as an engineer full time.
+          </p>
+          <p>
+            Outside school I'm into 3D design and printing, web design, Rubik's cubes,
+            woodwork and gaming. Mostly that means Hypixel Skyblock, though I'll happily
+            join whatever my friends are playing, and I have a soft spot for retro games.
+          </p>
+        </div>
+        <div class="panel">
+          <h3>About this page</h3>
+          <p>
+            This page keeps everything I'm working on in one place, so people can see how
+            a project works rather than just what it looks like. Each one links to the
+            live site or a download, and to the repository the code lives in.
+          </p>
+          <p>
+            The work is published as source under the
+            <a href="LICENSE">MIT licence</a>: use it, change it and share it, even
+            for money, as long as you keep the copyright notice.
+          </p>
+        </div>
+      </div>
+
+      <!-- A still life for the page: the cup from the front page beside the
+           bridge from the projects page, both reduced to a blueprint. The
+           steam is the only movement; it stops under reduced motion. -->
+      <div class="page-drawing about-drawing" aria-hidden="true">
+        <svg viewBox="0 0 1200 240" preserveAspectRatio="xMidYMid meet"
+             focusable="false" xmlns="http://www.w3.org/2000/svg">
+          <g class="about-cup" transform="translate(150 30)">
+            <ellipse class="pd-draw pd-strong pd-saucer" pathLength="1" cx="150" cy="180" rx="128" ry="20" />
+            <path class="pd-draw pd-strong" pathLength="1" d="M80 80h140l-11 83c-1 13-11 23-24 23h-70c-13 0-23-10-24-23Z" />
+            <path class="pd-draw pd-strong" pathLength="1" d="M220 102c32 0 49 19 49 43s-18 43-63 43" />
+            <ellipse class="pd-draw pd-strong pd-rim" pathLength="1" cx="150" cy="80" rx="70" ry="15" />
+            <ellipse class="pd-draw pd-coffee" pathLength="1" cx="150" cy="80" rx="56" ry="10" />
+            <path class="pd-draw" pathLength="1" d="M128 70c12-4 28-4 40 0" />
+            <path class="about-steam" d="M184 64c-9-12 8-18-1-31s-2-22 7-30" />
+            <path class="about-steam is-late" d="M208 70c-8-11 7-17-1-28s-2-21 7-29" />
+            <path class="pd-draw pd-faint" pathLength="1" d="M22 180v12M278 180v12M22 186h256" />
+          </g>
+          <g class="about-bridge" transform="translate(610 42)">
+            <path class="pd-draw" pathLength="1" d="M20 140H440M20 148H440" />
+            <path class="pd-draw pd-strong" pathLength="1" d="M20 140C85 64 155 40 230 40C305 40 375 64 440 140" />
+            <path class="pd-draw" pathLength="1" d="M90 140V100M160 140V62M230 140V40M300 140V62M370 140V100" />
+            <path class="pd-draw" pathLength="1" d="M160 120 90 140M160 120 230 140M230 112 160 140M230 112 300 140M300 120 230 140M300 120 370 140" />
+            <path class="pd-draw pd-faint" pathLength="1" d="M20 158v10M440 158v10M20 164h420" />
+            <path class="pd-water" d="M0 176H480M30 190H210M270 192H450" />
+          </g>
+          <path class="pd-faint" d="M560 28v190" stroke-dasharray="4 8" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-scene" aria-hidden="true">
+    <svg viewBox="0 0 1440 180" preserveAspectRatio="none" focusable="false"
+         xmlns="http://www.w3.org/2000/svg">
+      <path class="fs-line" d="M0 150h1440" />
+      <path class="fs-line" d="M40 150V118h64v32M112 150V92h52v58M172 150V122h74v28M254 150V78h46v72M308 150V104h66v46M382 150V88h42v62M432 150V120h86v30M526 150V64h52v86M586 150V98h60v52M654 150V116h76v34M738 150V82h46v68M792 150V108h62v42M862 150V70h52v80M922 150V112h50v38M980 150V92h92v58M1080 150V78h44v72M1132 150V118h76v32M1216 150V86h62v64M1286 150V110h58v40M1352 150V74h52v76M1412 150V124h28v26" />
+      <path class="fs-faint" d="M52 128v12M64 128v12M124 102v14M138 102v14M268 88v14M282 88v14M322 114v16M338 114v16M448 130v10M540 74v12M554 74v12M600 108v14M614 108v14M752 92v14M766 92v14M806 118v12M822 118v12M876 80v14M890 80v14M994 102v14M1010 102v14M1146 128v12M1160 128v12M1230 96v14M1244 96v14M1300 120v14M1314 120v14M1366 84v14M1382 84v14" />
+      <path class="fs-water" d="M0 164h1440M0 178h1440M60 184h320M420 186h300M760 184h280M1080 187h280" />
+    </svg>
+  </div>
+  <div class="wrap footer-top">
+    <div class="footer-brand">
+      <img src="assets/coffee-mug.svg" width="26" height="26" alt="" />
+      <p class="footer-word">Oliver Wellstead</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="about.html">About</a>
+      <a href="https://github.com/oliverwellstead" rel="noopener">Code repository</a>
+    </nav>
+  </div>
+  <div class="wrap footer-inner">
+    <p>Copyright (C) 2026 Oliver Wellstead. Published under the MIT licence.</p>
+    <p class="footer-note">
+      <!-- The last of the crew, still on site. He tips his hat if you hover. -->
+      <svg class="footer-hand" viewBox="0 0 44 68" aria-hidden="true" focusable="false">
+        <circle class="head" cx="22" cy="13" r="6" />
+        <path class="hat" d="M14.4 11a7.6 7.6 0 0 1 15.2 0Z" />
+        <path class="hat-brim" d="M11.4 11h21.2" />
+        <path class="body" d="M22 19.5v20" />
+        <path class="arm arm-a" d="M22 24.5 31 32" />
+        <path class="arm arm-b" d="M22 25l-8.6 7.4" />
+        <path class="leg leg-a" d="M22 39.5 15.4 58" />
+        <path class="leg leg-b" d="M22 39.5 28.6 58" />
+      </svg>
+    </p>
+  </div>
+</footer>
+
+<script type="module" src="js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,1906 @@
+/* ===========================================================================
+   home.css — the whole front page: the coffee palette AND its layout.
+
+   This used to be two files (`theme/coffee.css` for the palette, this one for
+   the component rules). They are merged so the page ships a single stylesheet:
+   the palette below is the designer's `theme/coffee.css`, copied in verbatim
+   from the block marked "Shared" down, then this page's own rules follow.
+
+   The two rules that still apply:
+     • every value below a `--token` comes from the palette; the component
+       rules own no colour of their own;
+     • re-copy the palette from the designer repo (and re-merge it here) after
+       a palette change, rather than editing the token blocks in place.
+
+   • Latte    (default) — cream surfaces, espresso text, caramel accent.
+   • Espresso (dark)    — dark roast surfaces, cream text, copper accent.
+
+   Three pages share this file: index.html (the title card), projects.html
+   (`.projects`, a grid of cards with the featured project first) and
+   about.html (the two panels). Adding a project means copying a
+   `<li class="card">` in projects.html and dropping a screenshot in assets/;
+   nothing here needs to change for the grid to take it (see README.md).
+   =========================================================================== */
+
+/* ============ Shared: things that never change with the theme ============ */
+
+:root {
+  /* --- Type --- */
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* --- Shape (identical in both themes) --- */
+  --radius: 10px;
+  --radius-sm: 7px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --control-h: 28px;
+}
+
+/* ============ Latte — the light default ============ */
+
+:root,
+:root[data-theme='latte'] {
+  color-scheme: light;
+
+  /* --- Surfaces (back to front) --- */
+  --bg: #f0e7db;          /* app background, warm paper */
+  --surface: #fffcf7;     /* cards, panels, popups */
+  --surface-2: #f7f0e6;   /* subtle fills, table headers */
+  --surface-3: #ece1d2;   /* stronger fills, chips */
+  --canvas-bg: #fbf6ee;   /* the drawing area behind everything */
+
+  /* --- Lines --- */
+  --border: #ddcfbc;
+  --border-strong: #c2ae95;
+  --hairline: #eae0d2;    /* table row dividers */
+
+  /* --- Text --- */
+  --text: #2a201a;        /* espresso — primary text */
+  --text-2: #59483a;      /* secondary text */
+  --muted: #73604d;       /* labels, hints, disabled — AA on --surface and --surface-3 */
+
+  /* --- Accent: the coffee itself --- */
+  --accent: #8a5524;      /* solid fill — buttons, focus rings */
+  --on-accent: #fffaf4;   /* anything drawn ON the accent */
+  --accent-ink: #6a3f1a;  /* accent-tinted TEXT on a surface */
+  --accent-soft: #f4e5d2; /* accent-tinted background */
+  --accent-line: #c9a279; /* accent-tinted border */
+
+  /* --- Semantic status ---
+     `--good/warn/bad` are the vivid pens (canvas, borders, lamp glyphs).
+     The `-ink` variants are the darkened forms used for status TEXT on a
+     tinted background, where the vivid ones fall short of WCAG AA. */
+  --good: #3f7d33;
+  --warn: #b57a12;
+  --bad: #b8331f;
+  --good-ink: #2e6526;
+  --warn-ink: #7d5305;
+  --bad-ink: #a32d1a;
+  --good-soft: #e7f0e2;
+  --good-line: #b6d1ab;
+  --warn-soft: #f7ecd8;
+  --warn-line: #e0c48c;
+  --bad-soft: #f8e5e1;
+  --bad-line: #e3b0a6;
+
+  /* --- Engineering data colours (kept semantic in BOTH themes) ---
+     Tension/compression are data, not branding, so they stay green/red.
+     They are the one place this theme does not follow the coffee palette.
+     The vivid forms paint the canvas members; the `-ink` forms are the
+     readable versions for table text. */
+  --tension: #2f8f4f;
+  --compression: #c0392b;
+  --tension-ink: #1f6b39;
+  --compression-ink: #8f2418;
+
+  /* --- Interactive states --- */
+  --hover: #f1e6d6;
+  --row-hover: #f7ece0;
+  --critical-row: #fbe6e1;
+  --scroll-thumb: #cbb79f;
+  --scroll-thumb-hover: #b39f85;
+  --scrim: rgba(42, 32, 26, 0.46);
+  --glass: rgba(247, 240, 230, 0.92);
+  --thumb-deck: #8a7c63;
+
+  /* --- Depth --- */
+  --shadow-1: 0 1px 2px rgba(58, 41, 28, 0.08);
+  --shadow-2: 0 6px 18px rgba(58, 41, 28, 0.14);
+  --shadow-3: 0 18px 44px rgba(42, 30, 22, 0.26);
+
+  /* --- Canvas pen palette (see header) --- */
+  /* Every pen below is warm in BOTH themes. An earlier version tinted the
+     Latte sky and grid cool blue-grey, which read as a different world from
+     the cream chrome around the canvas; the pens now stay in the coffee
+     family, and only the water is allowed to be blue — it is water. */
+  --co-sky: #f7f1e6;
+  --co-rock: #e3d6bf;
+  --co-rock-band: #efe4cf;
+  --co-rock-hatch: rgba(150, 100, 60, 0.15);
+  --co-rock-strata: rgba(140, 95, 55, 0.30);
+  --co-rock-edge: #a98a67;
+  --co-rock-shadow: rgba(96, 70, 40, 0.18);
+  --co-water: rgba(99, 138, 170, 0.30);
+  --co-water-line: rgba(70, 104, 134, 0.45);
+  --co-water-ripple: rgba(66, 104, 138, 0.50);
+  --co-ramp: rgba(96, 74, 40, 0.20);
+  --co-concrete: #e3e0d8;
+  --co-concrete-edge: #7d7466;
+  --co-concrete-speckle: rgba(90, 90, 90, 0.30);
+  --co-concrete-shadow: rgba(50, 38, 20, 0.28);
+  --co-verge: rgba(107, 122, 47, 0.85);
+  --co-deck: #8a6a3e;
+  --co-grid: rgba(126, 96, 62, 0.14);
+  --co-ruler-bg: rgba(244, 241, 234, 0.92);
+  --co-ruler-line: #b6b0a4;
+  --co-ruler-tick: #9a9486;
+  --co-ruler-text: #6b6659;
+  --co-dimension: #8a5524;
+  --co-joint: #f2ebdf;
+  --co-joint-deck: #c9a86a;
+  --co-joint-edge: #2b241d;
+  --co-pin: #f0d98c;
+  --co-pin-edge: #8a6d1a;
+  --co-load: #b8331f;
+  --co-pending: #b57a12;
+  --co-ghost: rgba(181, 122, 18, 0.95);
+  --co-fail: #b8331f;
+  --co-slip-tension: #7b4bb0;
+  --co-slip-compression: #a82e5c;
+  --co-force-idle: #8a7f72;
+  --co-select: rgba(138, 85, 36, 0.32);
+  --co-hover: rgba(150, 116, 78, 0.30);
+}
+
+/* ============ Espresso — the dark variant ============ */
+
+:root[data-theme='espresso'] {
+  color-scheme: dark;
+
+  --bg: #17120f;
+  --surface: #201a16;
+  --surface-2: #292119;
+  --surface-3: #342a21;
+  --canvas-bg: #1c1613;
+
+  --border: #3f332a;
+  --border-strong: #5a493c;
+  --hairline: #322a22;
+
+  --text: #f3e9dd;
+  --text-2: #cbb7a4;
+  --muted: #a3907b;
+
+  /* Copper reads as "roasted" but stays bright enough on a dark surface. */
+  --accent: #d69a5e;
+  --on-accent: #2a1a0c;
+  --accent-ink: #e8b483;
+  --accent-soft: #3a2b1e;
+  --accent-line: #7a5836;
+
+  --good: #74b85a;
+  --warn: #e5ab3f;
+  --bad: #ec6a4d;
+  /* On a dark theme the readable form is the LIGHTER one. */
+  --good-ink: #8fd074;
+  --warn-ink: #f0bf5c;
+  --bad-ink: #ff9078;
+  --good-soft: #22301b;
+  --good-line: #3d5a30;
+  --warn-soft: #35290f;
+  --warn-line: #5e4a1c;
+  --bad-soft: #3a1f18;
+  --bad-line: #63352a;
+
+  --tension: #58c074;
+  --compression: #f0705a;
+  --tension-ink: #7fd699;
+  --compression-ink: #ff9b87;
+
+  --hover: #342a21;
+  --row-hover: #302620;
+  --critical-row: #40241d;
+  --scroll-thumb: #4a3c31;
+  --scroll-thumb-hover: #63523f;
+  --scrim: rgba(10, 7, 5, 0.62);
+  --glass: rgba(41, 33, 25, 0.92);
+  /* The wizard previews sit on a dark card, so the road board is drawn
+     lighter here than in Latte — a shared value would vanish on one of them. */
+  --thumb-deck: #b3966a;
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 6px 18px rgba(0, 0, 0, 0.5);
+  --shadow-3: 0 18px 44px rgba(0, 0, 0, 0.62);
+
+  /* The site reads as a night-time gorge: same shapes, roasted tones. */
+  --co-sky: #171310;
+  --co-rock: #241c17;
+  --co-rock-band: #2e241d;
+  --co-rock-hatch: rgba(180, 140, 105, 0.10);
+  --co-rock-strata: rgba(190, 150, 115, 0.22);
+  --co-rock-edge: #6b5442;
+  --co-rock-shadow: rgba(0, 0, 0, 0.45);
+  --co-water: rgba(64, 104, 128, 0.34);
+  --co-water-line: rgba(120, 165, 190, 0.40);
+  --co-water-ripple: rgba(130, 175, 200, 0.45);
+  --co-ramp: rgba(0, 0, 0, 0.35);
+  --co-concrete: #3b3630;
+  --co-concrete-edge: #6d6357;
+  --co-concrete-speckle: rgba(255, 240, 220, 0.16);
+  --co-concrete-shadow: rgba(0, 0, 0, 0.55);
+  --co-verge: rgba(150, 170, 90, 0.75);
+  --co-deck: #a07f4f;
+  --co-grid: rgba(190, 165, 140, 0.09);
+  --co-ruler-bg: rgba(38, 30, 25, 0.94);
+  --co-ruler-line: #55463a;
+  --co-ruler-tick: #6d5b4c;
+  --co-ruler-text: #b3a08d;
+  --co-dimension: #d69a5e;
+  --co-joint: #cfc2b4;
+  --co-joint-deck: #b08f57;
+  --co-joint-edge: #14100d;
+  /* An antique brass on the night gorge rather than the daylight gold. */
+  --co-pin: #d9bd72;
+  --co-pin-edge: #6d5518;
+  --co-load: #ec6a4d;
+  --co-pending: #e5ab3f;
+  --co-ghost: rgba(229, 171, 63, 0.95);
+  --co-fail: #ec6a4d;
+  --co-slip-tension: #a97fe0;
+  --co-slip-compression: #e07ba4;
+  --co-force-idle: #9a8f83;
+  --co-select: rgba(214, 154, 94, 0.32);
+  --co-hover: rgba(180, 160, 140, 0.28);
+}
+
+/* ===========================================================================
+   Component rules — the page itself.
+
+   The look: a full-viewport title card, chaptered sections, letterboxed
+   screenshots and a slow glow behind everything. Every colour below is a
+   palette token or a color-mix of one, so Latte and Espresso get the same
+   treatment in their own tones.
+
+   The motion: the title card types itself in, the bridge draws itself, and the
+   copy fades up behind it. The Projects and About pages stay still — they are
+   read, not staged. All of it
+   stops dead under `prefers-reduced-motion: reduce`.
+   =========================================================================== */
+
+* { box-sizing: border-box; }
+
+/* The display face: one self-hosted variable file (300–700, latin subset,
+   22 KB) under the SIL Open Font License — see assets/fonts/OFL.txt. It ships in
+   the repo rather than from a font CDN because `_headers` allows no third-party
+   origin at all. Body copy stays in the system face; only headings use this. */
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('assets/fonts/space-grotesk-latin.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --wrap: 1180px;
+  /* One gutter for the page: `.wrap` pads by it, and the decorative room in
+     the note (which is laid out independently of the copy) pads by the same
+     token so its columns land exactly under the page's. */
+  --gutter: 24px;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --font-display: 'Space Grotesk', var(--font);
+  /* Two radii for the whole site: one for surfaces (cards, panels), one for
+     controls (buttons, chips, nav). The palette's own --radius-* tokens are the
+     designer's and stay untouched; these are this page's choices. */
+  --radius-surface: 8px;
+  --radius-control: 4px;
+  --glow: color-mix(in srgb, var(--accent) 52%, transparent);
+  --glow-soft: color-mix(in srgb, var(--accent) 22%, transparent);
+  --glass: color-mix(in srgb, var(--bg) 76%, transparent);
+  --edge: color-mix(in srgb, var(--border-strong) 62%, transparent);
+}
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.7 var(--font);
+  overflow-x: hidden;
+}
+
+.wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+
+main, .topbar, footer { position: relative; z-index: 1; }
+
+/* ---------- Atmosphere ---------- */
+
+/* Two soft discs of the accent colour, drifting behind the page. They sit
+   under everything (z-index 0) and take no input. */
+.atmosphere {
+  position: fixed; inset: 0; z-index: 0;
+  pointer-events: none; overflow: hidden;
+}
+.atmosphere::before {
+  content: "";
+  position: absolute; inset: -25%;
+  background:
+    radial-gradient(36% 40% at 24% 18%, var(--glow), transparent 70%),
+    radial-gradient(46% 50% at 82% 30%, var(--glow-soft), transparent 72%);
+  filter: blur(70px);
+  opacity: .55;
+  animation: drift 36s ease-in-out infinite alternate;
+}
+/* A vignette darkens the corners so the middle reads like a lit stage. */
+.atmosphere::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: radial-gradient(130% 95% at 50% 0%, transparent 42%, var(--bg) 100%);
+}
+
+@keyframes drift {
+  from { transform: translate3d(-4%, -3%, 0) scale(1); }
+  to   { transform: translate3d(5%, 4%, 0) scale(1.15); }
+}
+
+/* Film grain: one small tiled SVG of turbulence, blended over the page. */
+.grain {
+  position: fixed; inset: 0; z-index: 2;
+  pointer-events: none;
+  background: url("assets/grain.svg") repeat;
+  background-size: 180px 180px;
+  opacity: .05;
+  mix-blend-mode: overlay;
+}
+
+/* ---------- Top bar ---------- */
+
+.topbar {
+  position: sticky; top: 0; z-index: 5;
+  background: var(--glass);
+  backdrop-filter: blur(14px) saturate(1.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  border-bottom: 1px solid var(--hairline);
+}
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 14px; min-height: 64px;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  color: var(--text); text-decoration: none;
+  font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase;
+}
+.brand img { display: block; width: 26px; height: 26px; border-radius: 4px; }
+.nav { display: flex; align-items: center; flex-wrap: wrap; gap: 2px; }
+.nav a {
+  padding: 8px 12px; border-radius: var(--radius-control);
+  color: var(--text-2); text-decoration: none;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+  letter-spacing: .14em; text-transform: uppercase;
+  transition: color .25s ease, background .25s ease;
+}
+.nav a:hover { color: var(--accent-ink); background: var(--hover); }
+.nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* The page you are on, marked in the markup with aria-current so it is
+   announced too, not just tinted. */
+.nav a[aria-current='page'] { color: var(--accent-ink); background: var(--accent-soft); }
+
+.themebtn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 0 12px; min-height: 32px;
+  border-radius: var(--radius-control); cursor: pointer;
+  background: transparent; color: var(--text-2);
+  border: 1px solid var(--border);
+  font: inherit; font-family: var(--font-mono); font-size: 10.5px;
+  letter-spacing: .14em; text-transform: uppercase;
+  transition: color .25s ease, border-color .25s ease, background .25s ease;
+}
+.themebtn:hover { color: var(--accent-ink); border-color: var(--accent); background: var(--surface); }
+.themebtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.themebtn .ico { width: 13px; height: 13px; }
+
+/* ---------- Hero: the title card ---------- */
+
+/* The landing page opens on a single screen — the bar, the title card taking
+   whatever room is left — then carries the note under it. The note is both
+   the next block and the scroll the city has to drift against. Only
+   index.html carries `is-home` on the body; the Projects and About pages
+   scroll normally. */
+body.is-home { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+body.is-home main { flex: 1 1 auto; display: flex; flex-direction: column; }
+body.is-home .hero {
+  flex: 1 1 auto;
+  min-height: calc(100svh - 65px); /* the top bar */
+  padding-block: clamp(48px, 7vh, 88px);
+}
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex; align-items: center;
+  padding: clamp(96px, 16vh, 180px) 0 clamp(72px, 12vh, 120px);
+  /* The bridge runs off the bottom of the section, so the section has to end
+     somewhere: without this its water would spill onto the footer. */
+  overflow: hidden;
+}
+.hero-inner { max-width: 1180px; }
+/* The copy stack. `position` keeps it above the bridge, which is an absolutely
+   positioned sibling and would otherwise paint over the static text. */
+.hero-copy {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; gap: clamp(18px, 2.4vw, 28px);
+  max-width: 660px;
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+  letter-spacing: .3em; text-transform: uppercase; color: var(--accent-ink);
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.9rem, 8.6vw, 7.2rem);
+  line-height: .94;
+  letter-spacing: -.035em;
+  font-weight: 700;
+}
+/* The heading types itself in (js/home.js): line one in the code face, like a
+   console, then line two in the display face, with a caret blinking on the
+   line being written. The text lives in index.html, so with no script — or
+   with reduced motion — the finished heading is simply there.
+
+   Each line reserves its own line box (line-height x font-size) from the very
+   first frame, typed or not. An empty block has no line box, so without this
+   line two is 0px tall until the caret lands on it; the heading then grows by
+   a whole line in a single frame and, because the hero centres its contents,
+   line one snaps up by half of it — a visible jump mid-type. Reserved, the
+   heading never changes size, so it never moves. */
+.hero-title .line { display: block; min-height: .94em; }
+.hero-title .line-mono {
+  font-family: var(--font-mono);
+  font-size: .66em;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  color: var(--accent-ink);
+  min-height: 1.15em; /* its own line box: em is this font-size, not the parent's */
+}
+.hero-title .caret {
+  display: inline-block;
+  width: .07em; height: .82em;
+  margin-left: .08em;
+  vertical-align: -.06em;
+  background: currentColor;
+  animation: caret-blink 1.05s steps(1, end) infinite;
+}
+
+@keyframes caret-blink {
+  0%, 49%   { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.lead {
+  margin: 0; max-width: 56ch;
+  font-size: clamp(1.02rem, 1.5vw, 1.28rem);
+  line-height: 1.6; color: var(--text-2);
+  text-wrap: pretty;
+}
+
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 6px 0 0; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 0 22px; min-height: 50px;
+  border: 1px solid var(--border-strong); border-radius: var(--radius-control);
+  background: transparent; color: var(--text);
+  font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase;
+  text-decoration: none; cursor: pointer;
+  transition: background .3s ease, border-color .3s ease, color .3s ease, transform .3s var(--ease);
+}
+.btn:hover { background: var(--surface); border-color: var(--accent); color: var(--accent-ink); transform: translateY(-1px); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn .ico { width: 16px; height: 16px; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.primary:hover { background: var(--accent-ink); border-color: var(--accent-ink); color: var(--on-accent); }
+
+/* A third action that should not compete with the two buttons: a mono label
+   with a rule under it and an arrow that shifts on hover. */
+.link-arrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 2px;
+  color: var(--accent-ink); text-decoration: none;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 36%, transparent);
+  transition: color .25s ease, border-color .25s ease;
+}
+.link-arrow .ico { width: 14px; height: 14px; transition: transform .3s var(--ease); }
+.link-arrow:hover { color: var(--accent); border-color: var(--accent); }
+.link-arrow:hover .ico { transform: translateX(3px); }
+.link-arrow:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* The hero copy rises after the title, in the order it is read. Scoped to the
+   hero, so the same classes can open the other pages without animating. */
+.hero .eyebrow, .hero .lead, .hero .cta {
+  animation: fade-up 1.1s var(--ease) both;
+}
+.hero .eyebrow { animation-delay: .5s; }
+.hero .lead { animation-delay: .62s; }
+.hero .cta { animation-delay: .74s; }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- The arch bridge under the hero ---------- */
+
+/* One steel arch over still water, sized as scenery: it is wider than the wrap,
+   pinned to the window's right edge, and clipped by the hero's bottom edge so
+   the water runs off the section instead of stopping on it. A mask fades its
+   left third into the page, which is what keeps it clear of the copy — the
+   words end long before the drawing reaches full weight. Behind it, a city
+   four banks deep: same pen, each bank thinner and paler than the one in front
+   of it, so the distance is read rather than stated. The drawing is anchored
+   at its deck, not its top, which is why it can reach high into the screen
+   without the bridge moving a pixel. Decoration, so it is hidden from assistive
+   tech, dropped under 1024 px where the copy needs the whole width, and stopped
+   under reduced motion. */
+.hero-bridge {
+  position: absolute;
+  /* Hung off the right edge, so its crown lands to the right of the copy
+     rather than behind it. */
+  right: -120px; bottom: -34px;
+  width: min(1180px, 76vw);
+  z-index: 0;
+  pointer-events: none;
+  /* Faded out over its left third, where the copy lives, and solid on the
+     right, where the arch carries the eye. */
+  -webkit-mask-image: linear-gradient(to right, transparent 0 6%, rgba(0, 0, 0, .5) 30%, #000 72%);
+  mask-image: linear-gradient(to right, transparent 0 6%, rgba(0, 0, 0, .5) 30%, #000 72%);
+}
+
+.hero-bridge svg { display: block; width: 100%; height: auto; }
+.hero-bridge path {
+  fill: none;
+  stroke: var(--accent-line);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* The city, four banks deep. The same pen and the same line as the bridge, but
+   every bank behind the front one is thinner and paler, which is how an
+   elevation drawing says "further away" — the bridge stays the subject and the
+   city is where it is going. The front bank keeps the weight the whole skyline
+   used to carry; the three behind it step back, and the furthest is barely
+   there at all, so the distance is measured in line weight rather than stated. */
+.hero-bridge .bridge-city path { stroke-dasharray: none; stroke-dashoffset: 0; }
+.hero-bridge .bridge-city .city-o { stroke-width: 1.4; stroke-opacity: .44; }
+.hero-bridge .bridge-city .city-d { stroke-width: 1.25; stroke-opacity: .3; }
+.hero-bridge .city-mid .city-o { stroke-width: 1.15; stroke-opacity: .3; }
+.hero-bridge .city-mid .city-d { stroke-width: 1.05; stroke-opacity: .18; }
+.hero-bridge .city-far .city-o { stroke-width: 1; stroke-opacity: .2; }
+.hero-bridge .city-far .city-d { stroke-width: .9; stroke-opacity: .13; }
+.hero-bridge .city-haze .city-o { stroke-width: .9; stroke-opacity: .15; }
+/* The front row carries a wash of the page, so the banks behind it dim where a
+   tower stands in front of them. It is the one depth cue a line drawing cannot
+   give on its own, and at 70% it reads as air rather than as a fill. */
+.hero-bridge .city-near .city-o { fill: color-mix(in srgb, var(--bg) 70%, transparent); }
+
+/* Each bank slides at its own rate as the page scrolls — the near bank the
+   furthest, the haze barely at all — so the skyline trails the bridge instead
+   of leaving the hero with it. The mask in the markup is pinned to the
+   shoreline, so a slide only ever changes how much of a tower stands above the
+   horizon, never whether it stands on it. Four groups moving for one screen of
+   scroll is what `will-change` is for. */
+.hero-bridge .city-layer { will-change: transform; }
+
+/* The city does not stroke on like the structure: it rises out of the bank, one
+   building after another from the water's edge inwards, which is the one motion
+   the bridge itself could not do. `--i` on each group sets the stagger. */
+
+/* The stagger index lives here, not in the markup: the edge policy is
+   `style-src 'self'`, so an inline `--i` on each tower would force
+   'unsafe-inline' (and `tests/security.test.mjs` bans it). Each tower
+   takes its index from its position inside its layer. */
+.bridge-city .city-haze > .city-b:nth-child(1) { --i: 0; }
+.bridge-city .city-haze > .city-b:nth-child(2) { --i: 1; }
+.bridge-city .city-haze > .city-b:nth-child(3) { --i: 2; }
+.bridge-city .city-haze > .city-b:nth-child(4) { --i: 3; }
+.bridge-city .city-haze > .city-b:nth-child(5) { --i: 4; }
+.bridge-city .city-haze > .city-b:nth-child(6) { --i: 5; }
+.bridge-city .city-haze > .city-b:nth-child(7) { --i: 6; }
+.bridge-city .city-haze > .city-b:nth-child(8) { --i: 7; }
+.bridge-city .city-haze > .city-b:nth-child(9) { --i: 8; }
+.bridge-city .city-haze > .city-b:nth-child(10) { --i: 9; }
+.bridge-city .city-haze > .city-b:nth-child(11) { --i: 10; }
+.bridge-city .city-far > .city-b:nth-child(1) { --i: 11; }
+.bridge-city .city-far > .city-b:nth-child(2) { --i: 12; }
+.bridge-city .city-far > .city-b:nth-child(3) { --i: 13; }
+.bridge-city .city-far > .city-b:nth-child(4) { --i: 14; }
+.bridge-city .city-far > .city-b:nth-child(5) { --i: 15; }
+.bridge-city .city-far > .city-b:nth-child(6) { --i: 16; }
+.bridge-city .city-far > .city-b:nth-child(7) { --i: 17; }
+.bridge-city .city-far > .city-b:nth-child(8) { --i: 18; }
+.bridge-city .city-far > .city-b:nth-child(9) { --i: 19; }
+.bridge-city .city-far > .city-b:nth-child(10) { --i: 20; }
+.bridge-city .city-far > .city-b:nth-child(11) { --i: 21; }
+.bridge-city .city-far > .city-b:nth-child(12) { --i: 22; }
+.bridge-city .city-mid > .city-b:nth-child(1) { --i: 23; }
+.bridge-city .city-mid > .city-b:nth-child(2) { --i: 24; }
+.bridge-city .city-mid > .city-b:nth-child(3) { --i: 25; }
+.bridge-city .city-mid > .city-b:nth-child(4) { --i: 26; }
+.bridge-city .city-mid > .city-b:nth-child(5) { --i: 27; }
+.bridge-city .city-mid > .city-b:nth-child(6) { --i: 28; }
+.bridge-city .city-mid > .city-b:nth-child(7) { --i: 29; }
+.bridge-city .city-mid > .city-b:nth-child(8) { --i: 30; }
+.bridge-city .city-mid > .city-b:nth-child(9) { --i: 31; }
+.bridge-city .city-mid > .city-b:nth-child(10) { --i: 32; }
+.bridge-city .city-mid > .city-b:nth-child(11) { --i: 33; }
+.bridge-city .city-near > .city-b:nth-child(1) { --i: 34; }
+.bridge-city .city-near > .city-b:nth-child(2) { --i: 35; }
+.bridge-city .city-near > .city-b:nth-child(3) { --i: 36; }
+.bridge-city .city-near > .city-b:nth-child(4) { --i: 37; }
+.bridge-city .city-near > .city-b:nth-child(5) { --i: 38; }
+.bridge-city .city-near > .city-b:nth-child(6) { --i: 39; }
+.bridge-city .city-near > .city-b:nth-child(7) { --i: 40; }
+.bridge-city .city-near > .city-b:nth-child(8) { --i: 41; }
+.bridge-city .city-near > .city-b:nth-child(9) { --i: 42; }
+.bridge-city .city-near > .city-b:nth-child(10) { --i: 43; }
+.hero-bridge .city-b {
+  animation: city-rise .9s var(--ease) both;
+  animation-delay: calc(.12s + var(--i) * 40ms);
+}
+
+@keyframes city-rise {
+  from { opacity: 0; transform: translateY(34px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-bridge .bridge-rail path { stroke-opacity: .3; }
+.hero-bridge .bridge-deck path { stroke-width: 2; stroke-opacity: .55; }
+.hero-bridge .bridge-arch path { stroke: var(--accent); stroke-width: 6.5; stroke-opacity: .55; }
+.hero-bridge .bridge-web path { stroke-width: 1.2; stroke-opacity: .5; }
+/* The diagonals are the K: a touch lighter than the posts they meet, so the
+   letters read as the web rather than as a picket fence. */
+.hero-bridge .bridge-web path:last-child { stroke-opacity: .4; }
+.hero-bridge .bridge-piers path {
+  fill: color-mix(in srgb, var(--accent) 10%, transparent);
+  stroke-opacity: .5;
+}
+.hero-bridge .bridge-water path { stroke-opacity: .3; }
+.hero-bridge .bridge-water path:last-child { stroke-dasharray: 5 9; stroke-opacity: .22; }
+
+/* Espresso needs its own pen: the brown that draws on cream disappears on
+   charcoal. The structure switches to the bright copper and the city to the
+   lighter copper ink, and the near bank's wash is tightened so the pale
+   outline, not the fill, draws the tower. The depth order is unchanged — every
+   bank is still a step heavier than the one behind it. */
+html[data-theme='espresso'] .hero-bridge .bridge-city path { stroke: var(--accent-ink); }
+html[data-theme='espresso'] .hero-bridge .city-near .city-o {
+  stroke-opacity: .54;
+  fill: color-mix(in srgb, var(--bg) 82%, transparent);
+}
+html[data-theme='espresso'] .hero-bridge .city-near .city-d { stroke-opacity: .38; }
+html[data-theme='espresso'] .hero-bridge .city-mid .city-o { stroke-opacity: .4; }
+html[data-theme='espresso'] .hero-bridge .city-mid .city-d { stroke-opacity: .24; }
+html[data-theme='espresso'] .hero-bridge .city-far .city-o { stroke-opacity: .27; }
+html[data-theme='espresso'] .hero-bridge .city-far .city-d { stroke-opacity: .17; }
+html[data-theme='espresso'] .hero-bridge .city-haze .city-o { stroke-opacity: .2; }
+html[data-theme='espresso'] .hero-bridge .city-haze .city-d { stroke-opacity: .14; }
+
+html[data-theme='espresso'] .hero-bridge .bridge-arch path { stroke-opacity: .7; }
+html[data-theme='espresso'] .hero-bridge .bridge-deck path {
+  stroke: var(--accent);
+  stroke-opacity: .66;
+}
+html[data-theme='espresso'] .hero-bridge .bridge-rail path {
+  stroke: var(--accent);
+  stroke-opacity: .4;
+}
+html[data-theme='espresso'] .hero-bridge .bridge-web path {
+  stroke: var(--accent);
+  stroke-opacity: .58;
+}
+html[data-theme='espresso'] .hero-bridge .bridge-web path:last-child { stroke-opacity: .46; }
+html[data-theme='espresso'] .hero-bridge .bridge-piers path {
+  stroke: var(--accent);
+  stroke-opacity: .58;
+}
+html[data-theme='espresso'] .hero-bridge .bridge-water path {
+  stroke: var(--accent);
+  stroke-opacity: .38;
+}
+html[data-theme='espresso'] .hero-bridge .bridge-water path:last-child { stroke-opacity: .28; }
+
+/* Drawn on, a beat after the title starts typing — the `pathLength="1"` on
+   every path lets one dash length work for all of them. */
+.hero-bridge path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.hero-bridge .bridge-city path { animation: none; }
+.hero-bridge .bridge-deck path { animation: bridge-draw 1.3s var(--ease) .2s forwards; }
+.hero-bridge .bridge-arch path { animation: bridge-draw 1.7s var(--ease) .35s forwards; }
+.hero-bridge .bridge-rail path { animation: bridge-draw 1.6s var(--ease) .5s forwards; }
+.hero-bridge .bridge-web path { animation: bridge-draw 1.4s var(--ease) .95s forwards; }
+.hero-bridge .bridge-piers path { animation: bridge-draw .9s var(--ease) 1.3s forwards; }
+.hero-bridge .bridge-water path { animation: bridge-draw 1.1s var(--ease) 1.45s forwards; }
+
+@keyframes bridge-draw { to { stroke-dashoffset: 0; } }
+
+/* Narrower than this, the copy needs the width the arch is hung in. */
+@media (max-width: 1023px) {
+  .hero-bridge { display: none; }
+}
+
+/* A short laptop window cannot afford the hero's usual breathing room above and
+   below the copy; without this the landing page scrolls by a few pixels. */
+@media (min-width: 1024px) and (max-height: 760px) {
+  body.is-home .hero { padding-block: clamp(28px, 4vh, 56px); }
+}
+
+/* ---------- The note under the hero ---------- */
+
+/* The landing page's second block: a drawn latte on the left, a copy column on
+   the right. The drawing is inline SVG so it takes the palette like the rest of
+   the page; the halo behind it is the only fill that is not a stroke. The copy
+   column is independent of the drawing — it is the space saved for the longer
+   note, so it can grow without moving the mug. */
+.mugstory {
+  /* Shared with the room below, which repeats this gutter as a third track. */
+  --bay-gap: clamp(32px, 7vw, 96px);
+  position: relative;
+  display: flex; align-items: center;
+  min-height: clamp(440px, 66vh, 700px);
+  padding: clamp(56px, 9vh, 112px) 0;
+  border-top: 1px solid var(--hairline);
+  isolation: isolate;
+  overflow: hidden;
+}
+.mugstory-inner {
+  position: relative; z-index: 1;
+  display: grid;
+  /* Two even bays, so the room drawn behind them is symmetric: the pier sits
+     on the section's centre line and the two arches mirror each other. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--bay-gap);
+}
+
+/* The room around the note. It is a blueprint elevation, not a card: a pair of
+   arches carried on a slim centre pier, one bay per column, so the latte and
+   the copy each sit in the blank space inside their own arch. The pen is the
+   bridge's --accent; the grid is the palette's own --co-grid, so Latte and
+   Espresso each get their warmth. */
+.shopframe {
+  --shop-opacity: .78;
+  position: absolute; inset: 0; z-index: 0;
+  color: var(--accent-line);
+  opacity: var(--shop-opacity);
+  pointer-events: none;
+}
+html[data-theme='espresso'] .shopframe {
+  --shop-opacity: .6;
+  color: var(--accent);
+}
+
+/* The paper grid is strongest around the edges and fades where the copy sits;
+   it is a drawing surface, not a second layer of text behind the words. */
+.shopframe-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(to right, var(--co-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--co-grid) 1px, transparent 1px),
+    linear-gradient(to right, color-mix(in srgb, var(--accent-line) 30%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--accent-line) 30%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px, 44px 44px, 220px 220px, 220px 220px;
+  -webkit-mask-image: radial-gradient(ellipse 58% 56% at 52% 50%, transparent 0 56%, #000 92%);
+  mask-image: radial-gradient(ellipse 58% 56% at 52% 50%, transparent 0 56%, #000 92%);
+  opacity: .34;
+}
+
+.shopframe-svg {
+  position: absolute; inset: 0;
+  display: block; width: 100%; height: 100%;
+  overflow: visible;
+}
+.shopframe-svg path,
+.shopframe-svg circle {
+  fill: none; stroke: currentColor; stroke-width: 1;
+  stroke-linecap: round; stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+/* Only the sheet is drawn as SVG: a frame stretched to the section, whose
+   corners have nothing to line up with. */
+.shopframe-svg .shop-sheet { opacity: .34; }
+
+/* The room proper is built from the note's own grid, so it needs no coordinates
+   of its own: it is the note's content box, pushed out by a fixed headroom at
+   the top and a little floor clearance at the bottom. Whatever the copy does —
+   grow, wrap, change language — the arches grow with it and the words stay
+   inside. */
+.shop-rooms {
+  position: absolute; z-index: 0;
+  left: var(--gutter); right: var(--gutter);
+  top: calc(-1 * clamp(36px, 6vh, 70px));
+  bottom: calc(-1 * clamp(30px, 6vh, 70px));
+  display: grid;
+  /* Bay, pier, bay: the outer two tracks are the copy columns, the middle one
+     is the note's own gap, which becomes the pier. */
+  grid-template-columns: minmax(0, 1fr) var(--bay-gap) minmax(0, 1fr);
+  /* The arches' rise, inherited by the pier so its capital stays level with
+     their springing. */
+  --rise: clamp(84px, 9vw, 118px);
+  color: var(--accent);
+  pointer-events: none;
+}
+
+/* The floor the room stands on: the two arch feet and the pier's plinth land
+   on this line. */
+.shop-rooms::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: var(--accent-line); opacity: .5;
+}
+
+.shop-bay { position: relative; }
+
+/* One arch: two straight legs and a segmental head. The vertical radius is the
+   rise, so both arches crown at the same height and spring on the same line
+   while each still spans the full width of its bay. */
+.shop-arch {
+  position: absolute; inset: 0;
+  border: 1.5px solid currentColor;
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / var(--rise) var(--rise) 0 0;
+  opacity: .62;
+}
+
+/* The pier between the two arches: the arches' inner legs are its faces, so all
+   this adds is the capital at the springing, a plinth on the floor, and a
+   centre line. `--rise` matches the arches', which keeps the capital level with
+   their springing. */
+.shop-pier {
+  position: relative;
+  background-image: linear-gradient(to bottom,
+    color-mix(in srgb, currentColor 55%, transparent) 0 6px,
+    transparent 6px 14px);
+  background-size: 1px 14px;
+  background-repeat: repeat-y;
+  background-position: center top;
+  opacity: .5;
+}
+.shop-pier::before,
+.shop-pier::after {
+  content: "";
+  position: absolute; left: -6px; right: -6px;
+  border: 1.5px solid currentColor;
+}
+.shop-pier::before {
+  top: var(--rise);
+  height: clamp(9px, 1.8vw, 15px);
+  border-top: 0;
+}
+.shop-pier::after {
+  bottom: 0;
+  height: clamp(11px, 2.2vw, 19px);
+  border-bottom: 0;
+}
+
+
+.mugstory-art {
+  position: relative; isolation: isolate;
+  width: min(100%, 390px);
+  justify-self: center;
+}
+/* A warm ring of light, not a plate: it keeps the drawing from sitting on the
+   paper as a cut-out and is soft enough to disappear under the steam. */
+.mugstory-art::before {
+  content: "";
+  position: absolute; inset: 6% 2% 9%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 52%, var(--accent-soft) 0, transparent 68%);
+  z-index: 0;
+}
+.mugstory-mug {
+  position: relative; z-index: 1;
+  display: block; width: 100%; height: auto;
+}
+
+/* The cup is ceramic, not paper, and it is lit rather than flat: a cream top
+   rolling into a caramel belly. Every stop is a palette token, so Latte gets a
+   warm porcelain and Espresso a cup catching the copper light, and neither one
+   vanishes into its page. */
+.mugstory-mug .mug-stop-hi { stop-color: color-mix(in srgb, var(--co-joint) 90%, var(--surface) 10%); }
+.mugstory-mug .mug-stop-mid { stop-color: color-mix(in srgb, var(--co-joint) 66%, var(--accent-soft) 34%); }
+.mugstory-mug .mug-stop-lo { stop-color: color-mix(in srgb, var(--accent-soft) 78%, var(--accent-line) 22%); }
+html[data-theme='espresso'] .mugstory-mug .mug-stop-hi { stop-color: color-mix(in srgb, var(--co-joint) 60%, var(--accent) 40%); }
+html[data-theme='espresso'] .mugstory-mug .mug-stop-mid { stop-color: color-mix(in srgb, var(--co-joint) 26%, var(--accent) 74%); }
+html[data-theme='espresso'] .mugstory-mug .mug-stop-lo { stop-color: color-mix(in srgb, var(--accent) 55%, var(--accent-line) 45%); }
+
+/* The drawing: ink and paper from the palette, so Latte and Espresso get the
+   same latte in their own warmth. The milk — jug top, stream, foam and heart —
+   is `--co-joint`, the palette's warm off-white in both themes, so the art
+   stays readable once the coffee goes dark. */
+.mugstory-mug .mug-shadow { fill: var(--co-rock-shadow); opacity: .5; }
+.mugstory-mug .mug-saucer {
+  fill: url(#mug-saucer); stroke: var(--accent-line); stroke-width: 2.6;
+}
+.mugstory-mug .mug-saucer-inner {
+  fill: none; stroke: var(--border-strong); stroke-width: 1.4; opacity: .6;
+}
+.mugstory-mug .mug-body {
+  fill: url(#mug-ceramic); stroke: var(--accent-ink); stroke-width: 3.4;
+  stroke-linejoin: round;
+}
+.mugstory-mug .mug-handle {
+  fill: none; stroke: var(--accent-ink); stroke-width: 3.4;
+  stroke-linecap: round;
+}
+.mugstory-mug .mug-rim {
+  /* The lip catches the light, so it stays one step above the cup's belly. */
+  fill: color-mix(in srgb, var(--co-joint) 80%, var(--surface) 20%);
+  stroke: var(--accent-ink); stroke-width: 3.2;
+}
+html[data-theme='espresso'] .mugstory-mug .mug-rim {
+  fill: color-mix(in srgb, var(--co-joint) 42%, var(--accent) 58%);
+}
+.mugstory-mug .mug-coffee { fill: var(--accent); }
+.mugstory-mug .mug-foam {
+  fill: var(--co-joint); opacity: .16;
+}
+.mugstory-mug .mug-crema {
+  fill: none; stroke: var(--on-accent); stroke-width: 2;
+  stroke-linecap: round; opacity: .55;
+}
+.mugstory-mug .mug-glint {
+  fill: none; stroke: var(--accent-line); stroke-width: 2.4;
+  stroke-linecap: round; opacity: .7;
+}
+
+/* The jug. The body, spout and its open top are drawn upright and tilted as a
+   group in the markup, so one rotation tips the whole vessel into the pour. */
+.mugstory-mug .jug-body {
+  fill: url(#mug-ceramic); stroke: var(--accent-ink); stroke-width: 2.8;
+  stroke-linejoin: round;
+}
+.mugstory-mug .jug-milk { fill: var(--co-joint); }
+.mugstory-mug .jug-rim {
+  fill: none; stroke: var(--accent-line); stroke-width: 1.8;
+}
+.mugstory-mug .jug-spout {
+  fill: url(#mug-ceramic); stroke: var(--accent-ink); stroke-width: 2.6;
+  stroke-linejoin: round;
+}
+.mugstory-mug .jug-handle {
+  fill: none; stroke: var(--accent-ink); stroke-width: 2.8;
+  stroke-linecap: round;
+}
+
+/* The milk: a cream ribbon with a soft ink edge, so it keeps its shape on the
+   cream page as well as against the coffee. The stream is separate from the jug
+   so it can land on the heart instead of following the jug's tilt. */
+.mugstory-mug .milk-shadow {
+  fill: none; stroke: var(--co-joint-edge); stroke-width: 8.5;
+  stroke-linecap: round; opacity: .16;
+}
+.mugstory-mug .milk-stream {
+  fill: none; stroke: var(--co-joint); stroke-width: 6;
+  stroke-linecap: round;
+  animation: milk-pour 3.4s ease-in-out infinite;
+}
+
+/* The heart is a filled shape, so it pulses rather than draws; the palette's
+   off-white catches the light on both the brown and the copper coffee. */
+.mugstory-mug .latte-heart {
+  fill: var(--co-joint); stroke: var(--accent-line); stroke-width: .7;
+  transform-box: fill-box; transform-origin: 50% 50%;
+  animation: latte-heart 6.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+.mugstory-mug .latte-fleck { fill: var(--co-joint); opacity: .7; }
+.mugstory-mug .latte-ring {
+  fill: none; stroke: var(--co-joint); stroke-width: 1.2; opacity: 0;
+  transform-box: fill-box; transform-origin: 50% 50%;
+  animation: latte-ring 2.8s ease-out infinite;
+  will-change: transform, opacity;
+}
+.mugstory-mug .latte-ring:nth-child(2) { animation-delay: -.93s; }
+.mugstory-mug .latte-ring:nth-child(3) { animation-delay: -1.86s; }
+
+/* The two curls of steam drift on their own delays, and the cup stays still
+   so the pour has something steady to fall into. `transform-box` keeps the SVG
+   geometry's own units. */
+.mugstory-mug .steam {
+  fill: none; stroke: var(--accent-ink); stroke-width: 4;
+  stroke-linecap: round; opacity: 0;
+  transform-box: fill-box; transform-origin: 50% 100%;
+  animation: steam-rise 6.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+.mugstory-mug .steam:nth-child(2) { animation-delay: -3.4s; }
+
+@keyframes milk-pour {
+  0%, 100% { opacity: .9; stroke-width: 5.4; }
+  50%      { opacity: 1; stroke-width: 6.3; }
+}
+
+@keyframes latte-heart {
+  0%, 100% { opacity: .92; transform: scale(1); }
+  50%      { opacity: 1; transform: scale(1.045); }
+}
+
+@keyframes latte-ring {
+  0%, 72% { opacity: 0; transform: scale(.4); }
+  80%     { opacity: .4; }
+  100%    { opacity: 0; transform: scale(1.55); }
+}
+
+@keyframes steam-rise {
+  0%   { opacity: 0; transform: translateY(9px) scaleY(.9); }
+  18%  { opacity: .55; }
+  58%  { opacity: .35; }
+  100% { opacity: 0; transform: translateY(-16px) scaleY(1.07); }
+}
+
+.mugstory-copy {
+  position: relative; z-index: 1;
+  /* The narrow inset keeps the copy off the arch's own legs: at the top of the
+     block the arch is still curving in, so the first line needs a little wall
+     space around it. */
+  max-width: 560px;
+  padding-inline: clamp(10px, 1.4vw, 20px);
+}
+.mugstory-copy .eyebrow { margin-bottom: 14px; }
+.mugstory-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.8vw, 4rem);
+  line-height: .98; letter-spacing: -.035em; font-weight: 700;
+  text-wrap: balance;
+}
+.mugstory-lead {
+  max-width: 52ch; margin: 18px 0 0;
+  font-size: clamp(1rem, 1.25vw, 1.12rem); line-height: 1.7;
+  color: var(--text-2); text-wrap: pretty;
+}
+
+@media (max-width: 860px) {
+  .mugstory { min-height: 0; padding: clamp(64px, 10vh, 96px) 0; }
+  .mugstory-inner { grid-template-columns: 1fr; gap: 28px; }
+  .mugstory-art { width: min(72vw, 300px); }
+  .mugstory-copy { max-width: 60ch; }
+  /* Stacked, the drawing has no clear bay to frame: the latte and the copy
+     share the width, so the elevation would run through both. The room goes
+     with it rather than leaving a wireframe behind a single column. */
+  .shopframe,
+  .shop-rooms { display: none; }
+}
+
+@media (max-width: 520px) {
+  .mugstory-art { width: min(68vw, 250px); }
+}
+
+
+/* ---------- Sections: chapters ---------- */
+
+.section {
+  position: relative;
+  padding: clamp(80px, 13vh, 160px) 0;
+  border-top: 1px solid var(--hairline);
+}
+/* Projects and About are pages of their own, so the section is the first thing
+   under the bar: a top border there would just double the bar's hairline. */
+main > .section:first-child { border-top: 0; }
+/* Projects and About open the way the landing page does — a mono label, a
+   display heading and a lead — but on one row, title left and copy right, with
+   a hairline to close the card. It is the same type system as the hero, so the
+   three pages read as one site without repeating the drawing. */
+main > .section:first-child { padding-top: clamp(36px, 7vh, 76px); }
+
+/* Projects and About are read, not staged: the background light holds still and
+   nothing on either page moves on arrival. The landing page keeps its drift. */
+body:not(.is-home) .atmosphere::before { animation: none; }
+
+.page-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+  align-items: end;
+  column-gap: clamp(32px, 6vw, 88px);
+  row-gap: 16px;
+  padding: 0 0 clamp(30px, 4vw, 52px);
+  border-bottom: 1px solid var(--border-strong);
+}
+.page-intro .eyebrow { grid-column: 1 / -1; }
+.page-title {
+  grid-column: 1;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7.6vw, 6rem);
+  line-height: .9;
+  letter-spacing: -.045em;
+  font-weight: 700;
+}
+.page-intro .lead {
+  grid-column: 2;
+  max-width: 46ch;
+  margin: 0 0 6px;
+}
+@media (max-width: 860px) {
+  .page-intro { grid-template-columns: 1fr; }
+  .page-intro .lead { grid-column: 1; }
+}
+
+/* Room between the page's opening statement and its content. */
+.page-intro + .projects,
+.page-intro + .cols { margin-top: clamp(28px, 4vw, 52px); }
+
+/* The Projects and About pages are read, not staged, but they should still
+   arrive like the landing page. The intro, the content and the drawings lift
+   in one after another; the drawings then draw their own hairlines. */
+body:not(.is-home) .page-intro .eyebrow,
+body:not(.is-home) .page-title,
+body:not(.is-home) .page-intro .lead {
+  animation: fade-up 1s var(--ease) both;
+}
+body:not(.is-home) .page-intro .eyebrow { animation-delay: .12s; }
+body:not(.is-home) .page-title { animation-delay: .22s; }
+body:not(.is-home) .page-intro .lead { animation-delay: .34s; }
+body:not(.is-home) .projects,
+body:not(.is-home) .cols { animation: fade-up 1.1s var(--ease) .36s both; }
+
+/* A drafting plate between the opening statement and the work. It is one
+   inline drawing, not a screenshot: the same truss language as the card, in
+   the bridge's pen, and it draws itself once. The page's content keeps its own
+   layer, so the drawing can be replaced without moving anything. */
+.page-drawing {
+  position: relative; z-index: 0;
+  height: clamp(96px, 10vw, 136px);
+  margin: clamp(20px, 3vw, 34px) 0 0;
+  color: var(--accent-line);
+  opacity: .78;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  animation: fade-up 1.1s var(--ease) .26s both;
+}
+.page-drawing.about-drawing {
+  height: clamp(168px, 18vw, 238px);
+  margin-top: clamp(30px, 5vw, 64px);
+  opacity: .7;
+}
+.page-drawing svg {
+  display: block; width: 100%; height: 100%;
+  overflow: visible;
+}
+.page-drawing path,
+.page-drawing ellipse,
+.page-drawing circle {
+  fill: none; stroke: currentColor; stroke-width: 1.15;
+  stroke-linecap: round; stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.page-drawing .pd-strong { stroke: var(--accent); stroke-width: 1.8; }
+.page-drawing .pd-faint { opacity: .35; }
+.page-drawing .pd-water { opacity: .48; }
+/* Only the cup is filled: a warm saucer and a coffee surface, so the still
+   life reads as the same latte as the front page rather than as an empty
+   outline. Everything else stays a line drawing. */
+.page-drawing .pd-saucer {
+  fill: color-mix(in srgb, var(--accent-soft) 62%, var(--surface) 38%);
+}
+.page-drawing .pd-rim {
+  fill: color-mix(in srgb, var(--co-joint) 66%, var(--surface) 34%);
+}
+.page-drawing .pd-coffee { fill: var(--accent); }
+.page-drawing .pd-draw {
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  animation: bridge-draw 1.8s var(--ease) both;
+}
+.page-drawing .about-steam {
+  fill: none; stroke: var(--accent-line); stroke-width: 2;
+  stroke-linecap: round; opacity: 0;
+  transform-box: fill-box; transform-origin: 50% 100%;
+  animation: steam-rise 7.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+.page-drawing .about-steam.is-late { animation-delay: -3.7s; }
+.page-drawing + .projects { margin-top: clamp(20px, 3vw, 34px); }
+
+/* ---------- The project grid ---------- */
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 20px; margin: 0; padding: 0; list-style: none;
+}
+
+.card {
+  display: flex; flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-surface);
+  overflow: hidden;
+  box-shadow: var(--shadow-2);
+  transition: transform .5s var(--ease), box-shadow .5s ease, border-color .5s ease;
+}
+.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-3); border-color: var(--edge); }
+
+/* The featured card is a wide still with the copy beneath it, so the
+   screenshot keeps its full width instead of being cropped into a tall pane.
+   `.is-wide` is a plain card at that same size: one full row, the shot at its
+   own 16:10 so none of the picture is cropped, and the points three across. */
+.card.is-featured,
+.card.is-wide { grid-column: 1 / -1; }
+.card.is-featured .shot-frame { aspect-ratio: 16 / 9; }
+.card.is-featured .points,
+.card.is-wide .points { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+
+/* The screenshot is letterboxed to a fixed 16:10 and the picture slowly
+   pushes in behind it, so a still image reads as a shot. */
+.card-shot {
+  display: flex; flex-direction: column; min-width: 0;
+  background: var(--canvas-bg);
+  border-bottom: 1px solid var(--border);
+}
+.card-shot .shot-frame {
+  position: relative; flex: 1;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--canvas-bg);
+}
+.card-shot img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  display: block;
+}
+.card-shot img.shot-dark { display: none; }
+html[data-theme='espresso'] .card-shot img.shot-light { display: none; }
+html[data-theme='espresso'] .card-shot img.shot-dark { display: block; }
+
+.shot-bar {
+  display: flex; align-items: center; gap: 7px;
+  padding: 10px 16px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+.shot-bar .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border-strong); flex: none; }
+.shot-bar .shot-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-left: 6px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: .06em; color: var(--muted);
+}
+/* A live card says so in its own chrome, before the reader has to guess that
+   the drawing below is interactive. */
+.shot-live {
+  display: inline-flex; align-items: center; gap: 6px;
+  flex: none;
+  margin-left: auto;
+  padding: 3px 8px;
+  border: 1px solid var(--good-line);
+  border-radius: var(--radius-pill);
+  background: var(--good-soft); color: var(--good-ink);
+  font-family: var(--font-mono); font-size: 9px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+}
+.shot-live-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--good); box-shadow: 0 0 0 2px var(--good-soft);
+}
+
+.card-body {
+  display: flex; flex-direction: column; gap: 16px;
+  padding: clamp(24px, 3vw, 38px);
+}
+.card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  line-height: 1.1; letter-spacing: -.02em; font-weight: 700;
+}
+.card p { margin: 0; font-size: .95rem; color: var(--text-2); text-wrap: pretty; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 10px; border-radius: var(--radius-control);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase;
+}
+.tag .ico { width: 12px; height: 12px; }
+.tag.is-live { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent-ink); }
+
+.points { display: grid; gap: 10px; margin: 2px 0 0; padding: 0; list-style: none; }
+.points li { display: flex; gap: 10px; align-items: flex-start; font-size: .9rem; color: var(--text-2); }
+.points .ico { width: 14px; height: 14px; margin-top: 4px; color: var(--accent-ink); }
+
+.card-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: auto; padding-top: 10px; }
+.card-cta .btn { min-height: 44px; padding: 0 18px; font-size: 10.5px; }
+.card-cta .link-arrow { font-size: 10.5px; }
+
+/* A dashed slot for the projects that are not here yet — deliberately not a
+   card, so an empty grid still reads as a grid with room in it. */
+.card.is-soon {
+  justify-content: center; align-items: flex-start; gap: 8px;
+  padding: 24px; background: var(--surface-2);
+  border: 1px dashed var(--border-strong); box-shadow: none;
+}
+.card.is-soon > .ico { width: 20px; height: 20px; color: var(--accent-ink); }
+.card.is-soon p { font-size: .88rem; color: var(--muted); }
+
+/* ---------- The live bridge demo in the featured card ---------- */
+
+/* This card is a workbench, not a still: lifting it under the pointer while
+   someone drags the load makes the controls move away from the cursor. */
+.card.is-interactive:hover {
+  transform: none;
+  border-color: var(--border);
+  box-shadow: var(--shadow-2);
+}
+
+/* The demo replaces the letterboxed screenshot, so it sets its own height: the
+   live miniature on the left, a still of the full site on the right. It stacks
+   once the drawing would get narrower than the preview needs. */
+.card.is-featured .shot-frame.demo-frame {
+  /* `.shot-frame` is a flex child with `flex: 1`, whose zero basis would ignore
+     this height and let the content decide it. Take it out of the flex sizing
+     and give it a definite height instead. */
+  flex: none;
+  aspect-ratio: auto;
+  height: 440px;
+}
+.bridge-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  height: 100%; min-height: 0;
+  background: var(--canvas-bg);
+}
+
+.demo-stage {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  min-width: 0; min-height: 0;
+  padding: 10px 6px 0 10px;
+  overflow: hidden;
+  background:
+    radial-gradient(88% 82% at 50% 22%, transparent 46%, var(--canvas-bg) 100%),
+    repeating-linear-gradient(0deg, transparent 0 47px, var(--co-grid) 47px 48px),
+    repeating-linear-gradient(90deg, transparent 0 47px, var(--co-grid) 47px 48px),
+    var(--canvas-bg);
+}
+.demo-svg {
+  display: block; width: 100%; height: 100%;
+  /* The drawing is an editor now, so a drag belongs to it rather than to the
+     page's scroll. The panel below still scrolls the card. */
+  touch-action: none;
+}
+.demo-svg path, .demo-svg line, .demo-svg circle { vector-effect: non-scaling-stroke; }
+
+.demo-legend {
+  position: absolute; top: 12px; left: 14px; z-index: 1;
+  display: flex; gap: 7px; margin: 0;
+}
+.demo-legend span {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 7px;
+  border: 1px solid var(--hairline); border-radius: var(--radius-control);
+  background: var(--glass); color: var(--muted);
+  font-family: var(--font-mono); font-size: 9px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase;
+}
+.demo-legend .swatch { width: 13px; height: 3px; border-radius: 2px; }
+.demo-legend .swatch.is-tension { background: var(--tension); }
+.demo-legend .swatch.is-compression { background: var(--compression); }
+
+/* The tools sit on the drawing, opposite the legend, so the hand and the
+   instrument stay in one place. */
+.demo-toolbar {
+  position: absolute; top: 12px; right: 14px; z-index: 2;
+  display: flex; gap: 2px; padding: 3px;
+  border: 1px solid var(--border); border-radius: var(--radius-control);
+  background: var(--glass); box-shadow: var(--shadow-1);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.demo-tool {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 32px; padding: 0 9px;
+  border: 0; border-radius: calc(var(--radius-control) - 1px);
+  background: transparent; color: var(--text-2); cursor: pointer;
+  font: inherit; font-family: var(--font-mono);
+  font-size: 9px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  transition: color .18s ease, background .18s ease;
+}
+.demo-tool svg {
+  width: 14px; height: 14px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.7;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.demo-tool:hover { background: var(--hover); color: var(--text); }
+.demo-tool[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); }
+.demo-tool[aria-pressed='true']:hover { background: var(--accent); color: var(--on-accent); }
+.demo-tool:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* The gorge, drawn with the same pens as the rest of the site. */
+.demo-water { fill: var(--co-water); }
+.demo-ripples { fill: none; stroke: var(--co-water-ripple); stroke-width: 1.1; opacity: .75; }
+.demo-bank { fill: var(--co-rock); stroke: var(--co-rock-edge); stroke-width: 1.2; }
+.demo-bank-lines { fill: none; stroke: var(--co-rock-strata); stroke-width: 1; opacity: .8; }
+.demo-abutment { fill: var(--co-concrete); stroke: var(--co-concrete-edge); stroke-width: 1.2; }
+.demo-dim { fill: none; stroke: var(--co-dimension); stroke-width: 1; opacity: .55; }
+.demo-dim-label {
+  fill: var(--accent-ink);
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em;
+}
+
+.demo-road {
+  fill: none; stroke: var(--co-deck); stroke-width: 9;
+  stroke-linecap: round; opacity: .9;
+}
+.demo-joint { fill: var(--co-joint); stroke: var(--co-joint-edge); stroke-width: 1.1; }
+.demo-joint.is-hot { fill: var(--accent-ink); }
+.demo-joint.is-picked { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+.demo-support { fill: var(--co-pin); stroke: var(--co-pin-edge); stroke-width: 1.2; }
+.demo-roller { fill: var(--co-pin); stroke: var(--co-pin-edge); stroke-width: 1.2; }
+
+.demo-member {
+  fill: none; stroke-linecap: round;
+  transition: stroke .18s ease, opacity .18s ease;
+}
+.demo-member.is-tension { stroke: var(--tension); }
+.demo-member.is-compression { stroke: var(--compression); }
+.demo-member.is-idle { stroke: var(--co-force-idle); }
+.demo-member.is-hot { stroke-width: 7; cursor: pointer; }
+.demo-member.is-picked { stroke-width: 7; }
+/* One focus ring around the drawing; the selected stick or joint carries its
+   own mark, so the selection is visible whether it came from the keyboard or
+   a pointer. */
+.demo-svg:focus,
+.demo-svg.is-engaged { outline: 2px solid var(--accent); outline-offset: -2px; }
+/* The visible stick is thin; this twin gives it a thumb-sized hit area without
+   widening the drawing. It is transparent, so it only ever catches pointers. */
+.demo-hit { stroke: #000; stroke-opacity: 0; cursor: pointer; }
+.demo-svg[data-tool='member'],
+.demo-svg[data-tool='joint'],
+.demo-svg[data-tool='member'] .demo-hit,
+.demo-svg[data-tool='joint'] .demo-hit,
+.demo-svg[data-tool='member'] .demo-joint,
+.demo-svg[data-tool='joint'] .demo-joint { cursor: crosshair; }
+.demo-svg[data-tool='select'].is-over-joint,
+.demo-svg[data-tool='select'].is-over-joint .demo-hit { cursor: grab; }
+.bridge-demo.is-dragging .demo-svg[data-tool],
+.bridge-demo.is-dragging .demo-svg[data-tool] * { cursor: grabbing; }
+
+/* The box being dragged, the next stick, and the joint about to be placed.
+   The overlay is last in the SVG and never takes a pointer. */
+.demo-overlay { pointer-events: none; }
+.demo-marquee {
+  fill: var(--co-select); stroke: var(--accent); stroke-width: 1;
+  stroke-dasharray: 4 3; vector-effect: non-scaling-stroke;
+}
+.demo-ghost-line {
+  fill: none; stroke: var(--co-ghost); stroke-width: 1.8;
+  stroke-linecap: round; stroke-dasharray: 5 4;
+}
+.demo-ghost-joint {
+  fill: var(--canvas-bg); stroke: var(--co-ghost); stroke-width: 1.6;
+}
+
+.bridge-demo[data-state='mechanism'] .demo-member { stroke: var(--muted); opacity: .55; }
+.bridge-demo[data-state='mechanism'] .demo-sling { stroke: var(--muted); }
+.bridge-demo[data-state='mechanism'] .demo-load-plate { fill: var(--muted); }
+
+.demo-sling { fill: none; stroke: var(--co-load); stroke-width: 1.6; }
+.demo-load-plate { fill: var(--co-load); stroke: var(--co-joint-edge); stroke-width: 1; }
+.demo-load-text {
+  fill: var(--on-accent);
+  font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+  letter-spacing: .02em;
+}
+
+/* The still is the full site, not a second editor. It takes no pointer, no
+   focus and no selection: the only live thing in the card is the drawing on
+   the left. It is also the one place the full designer is shown in the page. */
+.demo-preview {
+  display: flex; flex-direction: column; gap: 12px;
+  min-width: 0; min-height: 0; padding: 18px;
+  overflow: hidden;
+  background: var(--canvas-bg);
+  border-left: 1px solid var(--border);
+  pointer-events: none; user-select: none;
+}
+.demo-preview-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; min-width: 0;
+}
+.demo-preview-kicker {
+  margin: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-family: var(--font-mono); font-size: 9px; font-weight: 600;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--accent-ink);
+}
+.demo-preview-tag {
+  flex: none; padding: 3px 7px;
+  border: 1px solid var(--border-strong); border-radius: var(--radius-control);
+  color: var(--muted);
+  font-family: var(--font-mono); font-size: 8px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+}
+.demo-preview-shot {
+  position: relative; flex: 1; min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-strong); border-radius: 6px;
+  background: var(--surface-2);
+  box-shadow: var(--shadow-1);
+}
+/* `.card-shot img` already fills its frame; just keep the middle of the
+   designer in view when the pane is taller than the screenshot. */
+.demo-preview-shot img { object-position: 46% 50%; }
+.demo-preview-note {
+  margin: 0;
+  font-size: .72rem; line-height: 1.5; color: var(--muted);
+  text-wrap: pretty;
+}
+.demo-eyebrow {
+  display: flex; align-items: center; gap: 8px;
+  margin: 0;
+  font-family: var(--font-mono); font-size: 9.5px; font-weight: 600;
+  letter-spacing: .22em; text-transform: uppercase; color: var(--accent-ink);
+}
+.demo-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--good); box-shadow: 0 0 0 3px var(--good-soft);
+}
+.demo-title {
+  margin: 0;
+  font-family: var(--font-display); font-size: 1.28rem; line-height: 1.18;
+  font-weight: 600; letter-spacing: -.015em; color: var(--text);
+  text-wrap: balance;
+}
+.demo-hint {
+  margin: 0;
+  font-size: .82rem; line-height: 1.55; color: var(--text-2);
+  text-wrap: pretty;
+}
+
+.demo-field { margin-top: 2px; }
+.demo-label {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+  font-family: var(--font-mono); font-size: 9.5px; font-weight: 600;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
+}
+.demo-loadout {
+  color: var(--text); font-size: 12px; font-weight: 600; letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+}
+.demo-range {
+  display: block; width: 100%; height: 22px;
+  margin: 8px 0 1px;
+  accent-color: var(--accent); cursor: pointer;
+}
+.demo-range:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.demo-scale {
+  display: flex; justify-content: space-between;
+  font-family: var(--font-mono); font-size: 8.5px;
+  letter-spacing: .08em; color: var(--muted);
+}
+
+.demo-stats {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px; margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border); border-radius: var(--radius-control);
+  background: var(--border);
+}
+.demo-stats > div {
+  display: flex; flex-direction: column; gap: 3px;
+  min-width: 0; padding: 9px 10px;
+  background: var(--surface);
+}
+.demo-stats dt {
+  font-family: var(--font-mono); font-size: 8.5px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+}
+.demo-stats dd {
+  margin: 0;
+  font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+  color: var(--text); font-variant-numeric: tabular-nums;
+}
+
+.demo-alert {
+  margin: 0; padding: 10px 12px;
+  border: 1px solid var(--bad-line); border-left: 2px solid var(--bad);
+  border-radius: var(--radius-control);
+  background: var(--bad-soft); color: var(--bad-ink);
+  font-size: .8rem; line-height: 1.5; text-wrap: pretty;
+}
+.demo-alert[hidden] { display: none; }
+
+.demo-actions { display: flex; gap: 8px; margin-top: auto; }
+.demo-btn {
+  flex: 1; justify-content: center;
+  min-height: 38px; padding: 0 12px;
+  font-size: 9.5px; letter-spacing: .12em;
+}
+.demo-btn:disabled { opacity: .45; cursor: not-allowed; }
+.demo-btn:disabled:hover {
+  transform: none; background: transparent;
+  border-color: var(--border-strong); color: var(--text);
+}
+.demo-actions .demo-btn { padding: 0 8px; font-size: 9px; letter-spacing: .1em; }
+.demo-fine {
+  margin: 0;
+  font-size: .72rem; line-height: 1.5; color: var(--muted);
+  text-wrap: pretty;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%);
+  white-space: nowrap; border: 0;
+}
+
+@media (max-width: 1080px) {
+  .card.is-featured .shot-frame.demo-frame {
+    height: auto; aspect-ratio: auto;
+  }
+  .card.is-wide .points { grid-template-columns: 1fr; }
+  .bridge-demo { grid-template-columns: 1fr; }
+  .demo-stage { aspect-ratio: 2 / 1; }
+  .demo-preview { border-left: 0; border-top: 1px solid var(--border); }
+  .demo-preview-shot { flex: none; aspect-ratio: 1.85; }
+}
+
+@media (max-width: 720px) {
+  .demo-stage { aspect-ratio: 16 / 9; }
+  .demo-anno { display: none; }
+  .demo-preview { padding: 16px; }
+  .demo-preview-note { display: none; }
+  .demo-legend { top: 8px; left: 8px; gap: 6px; }
+  .demo-legend span { padding: 3px 6px; font-size: 8.5px; }
+  .demo-toolbar { top: 8px; right: 8px; }
+  .demo-tool { width: 36px; height: 36px; padding: 0; }
+  .demo-tool-label { display: none; }
+  .demo-stats > div { padding: 8px; }
+  .demo-stats dt { font-size: 8px; }
+  .demo-stats dd { font-size: 11.5px; }
+  .demo-btn { min-height: 44px; }
+  /* On a phone the plate is too small to read; the slider above still says the
+     weight, and the plate itself still marks where it hangs. */
+  .demo-load-text { display: none; }
+}
+
+@media (max-width: 560px) {
+  /* The panel already says "Live solver"; on a phone the bar keeps the full
+     domain instead of squeezing two labels into one row. */
+  .shot-live { display: none; }
+}
+
+@media (max-width: 420px) {
+  .demo-preview { padding: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-member, .demo-tool { transition: none; }
+}
+
+/* ---------- About panels ---------- */
+
+.cols { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 20px; }
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  border-radius: var(--radius-surface);
+  padding: clamp(24px, 3vw, 34px);
+  box-shadow: var(--shadow-1);
+}
+.panel h3 {
+  display: flex; align-items: center; gap: 9px;
+  margin: 0 0 12px;
+  font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
+  letter-spacing: .3em; text-transform: uppercase;
+  color: var(--accent-ink);
+}
+.panel h3 .ico { width: 15px; height: 15px; }
+.panel p { margin: 0 0 12px; font-size: .95rem; color: var(--text-2); text-wrap: pretty; }
+.panel p:last-child { margin-bottom: 0; }
+.panel a { color: var(--accent-ink); }
+.panel strong { color: var(--text); }
+
+/* ---------- Footer: the end card ---------- */
+
+footer {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--hairline);
+  padding: 0 0 48px;
+}
+
+/* A low skyline closes every page the way the hero opens it. It is one quiet
+   drawing above the colophon, not another content block: the water drifts, the
+   city does not. */
+.footer-scene {
+  height: clamp(86px, 9vw, 138px);
+  margin: 0 0 8px;
+  color: var(--accent-line);
+  opacity: .55;
+  pointer-events: none;
+}
+.footer-scene svg { display: block; width: 100%; height: 100%; }
+.footer-scene path {
+  fill: none; stroke: currentColor; stroke-width: 1;
+  stroke-linecap: round; stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.footer-scene .fs-faint { opacity: .3; }
+.footer-scene .fs-water {
+  stroke-dasharray: 6 10;
+  animation: footer-water 18s linear infinite;
+}
+html[data-theme='espresso'] .footer-scene { color: var(--accent); opacity: .42; }
+
+@keyframes footer-water {
+  to { stroke-dashoffset: -160; }
+}
+
+.footer-top {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 18px;
+  /* Keep .wrap's 24px gutters: a shorthand here would pull the footer flush to
+     the viewport edge on narrow screens. */
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--border);
+}
+.footer-brand { display: flex; align-items: center; gap: 10px; }
+.footer-brand img { display: block; width: 26px; height: 26px; border-radius: 4px; }
+.footer-word {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.5vw, 1.95rem);
+  line-height: 1; letter-spacing: -.025em; font-weight: 700;
+}
+.footer-nav {
+  display: flex; flex-wrap: wrap; justify-content: flex-end;
+  gap: 4px 18px;
+}
+.footer-nav a {
+  color: var(--muted); text-decoration: none;
+  font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase;
+  transition: color .25s ease;
+}
+.footer-nav a:hover { color: var(--accent-ink); }
+.footer-nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.footer-inner {
+  padding-top: 20px;
+  display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 10px 24px;
+  font-family: var(--font-mono); font-size: 10.5px;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--muted);
+}
+.footer-inner p { margin: 0; }
+.footer-note { color: var(--accent-ink); }
+
+/* The one crew member who stayed behind. He lifts his hard hat if you hover
+   the footer note — pure CSS, and he is decorative, so nothing depends on him. */
+.footer-hand {
+  width: 13px; height: 20px;
+  margin-right: 7px;
+  vertical-align: -6px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+  transition: transform .3s var(--ease);
+}
+.footer-hand .hat,
+.footer-hand .hat-brim {
+  fill: var(--warn); stroke: var(--warn);
+  transform-box: fill-box;
+  transform-origin: 12% 100%;
+  transition: transform .3s var(--ease);
+}
+.footer-hand .hat-brim { stroke-width: 3; fill: none; }
+
+.footer-note:hover .footer-hand { transform: translateY(-1px); }
+.footer-note:hover .footer-hand .hat,
+.footer-note:hover .footer-hand .hat-brim { transform: translateY(-5px) rotate(-22deg); }
+
+/* ---------- Icons ---------- */
+
+.icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* The same sprite-vector treatment the app uses: stroke-only line art painted
+   with currentColor, so it follows the theme like any other text. */
+.icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.ico {
+  display: inline-block; width: 1em; height: 1em; flex: none;
+  vertical-align: -0.14em; fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 860px) {
+  .cols { grid-template-columns: 1fr; }
+  .hero { min-height: 92svh; }
+  .topbar-inner { min-height: 0; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
+  .footer-top { align-items: flex-start; flex-direction: column; }
+  .footer-nav { justify-content: flex-start; }
+}
+
+@media (max-width: 640px) {
+  .page-drawing { height: 92px; opacity: .55; }
+  .page-drawing.about-drawing { height: 150px; }
+  .footer-scene { height: 92px; opacity: .42; }
+}
+
+/* On a phone the three nav links plus the theme button wrap onto a second row
+   and the bar eats a sixth of the screen. The brand beside it already goes
+   home, so the Home link steps out and the bar stays one row. */
+@media (max-width: 560px) {
+  .nav a[href='index.html'] { display: none; }
+  .nav { gap: 0; }
+  .nav a { padding: 8px 10px; letter-spacing: .14em; }
+}
+
+/* ---------- Print: a plain document ---------- */
+
+@media print {
+  .topbar, footer, .atmosphere, .grain, .hero-bridge, .mugstory-art, .shopframe, .shop-rooms, .page-drawing { display: none; }
+  .mugstory { min-height: 0; padding-block: 0; border-top: 0; }
+  .mugstory-inner { display: block; }
+  .hero .eyebrow, .hero .lead, .hero .cta, .hero-title .caret { animation: none !important; }
+}
+
+/* ---------- Reduced motion: the same page, standing still ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .atmosphere::before,
+  .hero .eyebrow, .hero .lead, .hero .cta,
+  .hero-title .caret {
+    animation: none !important;
+  }
+  /* The bridge is part of the composition, not of the motion: it stays, drawn. */
+  .hero-bridge path { stroke-dashoffset: 0; animation: none !important; }
+  .hero-bridge .city-b { opacity: 1; transform: none; animation: none !important; }
+  /* The latte stays, the movement goes: the stream is still, the heart holds
+     its shape, and the rings are gone rather than frozen mid-air. */
+  .mugstory-mug .steam,
+  .mugstory-mug .milk-stream,
+  .mugstory-mug .latte-heart,
+  .mugstory-mug .latte-ring { animation: none !important; }
+  .mugstory-mug .steam { opacity: .5 !important; transform: none !important; }
+  .mugstory-mug .milk-stream { opacity: 1 !important; stroke-width: 6 !important; }
+  .mugstory-mug .latte-heart { opacity: 1 !important; transform: none !important; }
+  .mugstory-mug .latte-ring { opacity: 0 !important; }
+  body:not(.is-home) .page-intro .eyebrow,
+  body:not(.is-home) .page-title,
+  body:not(.is-home) .page-intro .lead,
+  body:not(.is-home) .projects,
+  body:not(.is-home) .cols,
+  .page-drawing { animation: none !important; }
+  .page-drawing .pd-draw { stroke-dashoffset: 0 !important; animation: none !important; }
+  .page-drawing .about-steam { opacity: .5 !important; transform: none !important; animation: none !important; }
+  .footer-scene .fs-water { animation: none !important; }
+  .card, .btn, .nav a, .themebtn, .footer-hand, .footer-hand .hat, .footer-hand .hat-brim, .link-arrow, .link-arrow .ico { transition: none; }
+}

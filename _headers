@@ -1,0 +1,36 @@
+# Cloudflare Pages response headers.
+#
+# Cloudflare terminates TLS and serves these files well, but it does NOT add a
+# content-security policy, a referrer policy or frame protection: a static host
+# will happily serve this app inside someone else's iframe, and any markup that
+# ever got injected would run same-origin with access to the reader's saved
+# designs (localStorage). So the app is locked down here, at the edge, for every
+# route. This file is read by Cloudflare Pages at deploy time — keep the name
+# exactly `_headers`, and note the path line (`/*`) is required.
+#
+# The policy is strict on purpose. The whole app is first-party and offline —
+# no CDN, no web fonts, no analytics, no network calls at all — so `'self'` plus
+# the one `data:` URI that the theme's CSS mask uses is the entire requirement.
+# Inline <script> or <style> blocks would force an 'unsafe-inline' escape hatch,
+# which is why the small bootstrap scripts (theme boot, docs theme toggle, boot
+# watchdog) and the docs page's styles live in js/ and docs.css.
+#
+# If you ever switch on a Cloudflare feature that injects a script from another
+# origin (Web Analytics serves its beacon from static.cloudflareinsights.com),
+# add that origin to script-src AND connect-src — otherwise the beacon is
+# blocked. The app itself keeps working either way.
+
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), usb=(), xr-spatial-tracking=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+# The saved-design downloads are the only thing a browser fetches outside the
+# page itself, and they are produced client-side with a blob: URL, which no CSP
+# fetch directive governs. Nothing to add here — recorded so nobody has to
+# rediscover it while debugging Save in a console.

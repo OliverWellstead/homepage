@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects — Oliver Wellstead</title>
+<meta name="description" content="Everything Oliver Wellstead is building: the Balsa Bridge Designer, a browser truss editor with real linear-elastic FEA, and the projects that come next." />
+<meta name="color-scheme" content="light dark" />
+<!-- The browser chrome follows the theme: latte, espresso, and the OS decides
+     which. js/home.js rewrites both once the real theme is known. -->
+<meta name="theme-color" content="#f0e7db" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#17120f" media="(prefers-color-scheme: dark)" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Projects — Oliver Wellstead" />
+<meta property="og:description" content="The Balsa Bridge Designer, an in-browser truss editor that tells you what a model bridge can actually carry — and whatever comes next." />
+<meta property="og:image" content="assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Personal Portfolio — Hello World, I'm Oliver." />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="assets/coffee-mug.svg" type="image/svg+xml" />
+<!-- Theme resolved BEFORE first paint (no Latte flash), from its own file so the
+     page can ship a strict `script-src 'self'` policy — see `_headers`. -->
+<script src="js/theme-boot.js"></script>
+<!-- The same stylesheet as the front page: the coffee palette (Latte default,
+     Espresso dark) followed by the component rules every page shares. -->
+<link rel="stylesheet" href="home.css" />
+</head>
+<body>
+
+<!-- ============ Icon set ============ -->
+<!-- Every glyph is a drawn vector, never an emoji: one inline sprite of
+     <symbol>s, stroke-only and painted with currentColor (see the `.ico` rules
+     in home.css), so the icons follow the active theme like any other text and
+     need no second copy for Espresso. Use one as:
+       <svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-name"></use></svg> -->
+<svg class="icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="ico-arrow" viewBox="0 0 24 24">
+    <path d="M4.5 12h14" />
+    <path d="M12.8 6.3 18.5 12l-5.7 5.7" />
+  </symbol>
+  <symbol id="ico-check" viewBox="0 0 24 24">
+    <path d="M4.8 12.6 9.6 17.4 19.2 6.8" />
+  </symbol>
+  <symbol id="ico-globe" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.6" />
+    <path d="M3.4 12h17.2" />
+    <path d="M12 3.4c2.5 2.7 3.7 5.7 3.7 8.6s-1.2 5.9-3.7 8.6c-2.5-2.7-3.7-5.7-3.7-8.6S9.5 6.1 12 3.4Z" />
+  </symbol>
+  <symbol id="ico-person" viewBox="0 0 24 24">
+    <circle cx="12" cy="8.4" r="3.7" />
+    <path d="M4.8 20.4c0-3.6 3.2-6.1 7.2-6.1s7.2 2.5 7.2 6.1" />
+  </symbol>
+  <symbol id="ico-moon" viewBox="0 0 24 24">
+    <path d="M20.5 14.6A8.8 8.8 0 0 1 9.4 3.5a8.8 8.8 0 1 0 11.1 11.1Z" />
+  </symbol>
+  <symbol id="ico-sun" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="4.2" />
+    <path d="M12 2.6v2.5M12 18.9v2.5M2.6 12h2.5M18.9 12h2.5M5.4 5.4 7.1 7.1M16.9 16.9l1.7 1.7M18.6 5.4 16.9 7.1M7.1 16.9l-1.7 1.7" />
+  </symbol>
+</svg>
+
+<!-- Slow light behind everything, and a film-grain overlay: both pure
+     decoration, so they are hidden from assistive tech and never take a click. -->
+<div class="atmosphere" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/coffee-mug.svg" width="26" height="26" alt="" />
+      <span>Personal Portfolio</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="about.html">About</a>
+      <button class="themebtn" id="themeBtn" type="button" aria-pressed="false" title="Dark theme">
+        <svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-moon"></use></svg> Dark theme
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ Projects ============ -->
+  <section class="section" id="projects">
+    <div class="wrap">
+      <header class="page-intro">
+        <p class="eyebrow">Work</p>
+        <h1 class="page-title">Projects</h1>
+        <p class="lead">
+          Everything I've built, and everything currently on the bench. Each project
+          links to the live site or a download, and to the repository the code is kept in.
+        </p>
+      </header>
+
+      <!-- A drafting plate between the title and the live card: the same truss
+           language as the demo, drawn once as scenery. It draws itself in and
+           then holds still; the live editor starts below. -->
+      <div class="page-drawing projects-drawing" aria-hidden="true">
+        <svg viewBox="0 0 1200 140" preserveAspectRatio="xMidYMid meet"
+             focusable="false" xmlns="http://www.w3.org/2000/svg">
+          <path class="pd-draw pd-strong" pathLength="1" d="M60 120C250 40 430 22 600 22C770 22 950 40 1140 120" />
+          <path class="pd-draw" pathLength="1" d="M60 120H1140M60 128H1140" />
+          <path class="pd-draw" pathLength="1" d="M180 120V86M300 120V58M420 120V36M600 120V22M780 120V36M900 120V58M1020 120V86" />
+          <path class="pd-draw" pathLength="1" d="M300 106 180 120M300 106 420 120M420 90 300 120M420 90 600 120M600 80 420 120M600 80 780 120M780 90 600 120M780 90 900 120M900 106 780 120M900 106 1020 120" />
+          <path class="pd-draw" pathLength="1" d="M30 120 42 136H78L90 120M1110 120 1122 136H1158L1170 120" />
+          <path class="pd-draw pd-faint" pathLength="1" d="M60 100v12M1140 100v12M60 106h1080" />
+          <path class="pd-water" d="M0 136H1200M40 148H300M380 150H640M720 148H960M1040 150H1200" />
+        </svg>
+      </div>
+
+      <ul class="projects">
+
+        <!-- Adding a project: copy a card from README.md, which carries the
+             template and the two rules this page has to keep. Only one card
+             wears `is-featured`, so drop that class on anything you copy. -->
+
+        <li class="card is-featured is-interactive">
+          <div class="card-shot">
+            <div class="shot-bar">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              <span class="shot-title">bridges.oliverwellstead.com</span>
+            </div>
+            <div class="shot-frame demo-frame">
+              <!-- A live cut of the designer rather than a screenshot: the
+                   starter truss, solved as the reader moves a joint, adds a
+                   stick or takes one out. js/bridge-demo.js draws it with the
+                   palette tokens, so the theme flips it with the page. Every
+                   colour is a class; the page carries no inline style. -->
+              <div class="bridge-demo" data-bridge-demo data-state="stable">
+                <div class="demo-stage">
+                  <p class="demo-legend" aria-hidden="true">
+                    <span><i class="swatch is-tension"></i> Pull</span>
+                    <span><i class="swatch is-compression"></i> Push</span>
+                  </p>
+                  <div class="demo-toolbar" role="toolbar" aria-label="Bridge tools">
+                    <button class="demo-tool" type="button" data-tool="select"
+                            aria-label="Select and move" aria-pressed="true" title="Select and move">
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M6 3.2 18.4 12l-5.6 1-2.7 5.9Z" />
+                      </svg>
+                      <span class="demo-tool-label">Select</span>
+                    </button>
+                    <button class="demo-tool" type="button" data-tool="member"
+                            aria-label="Add member" aria-pressed="false" title="Add member">
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <circle cx="6" cy="18" r="2.2" />
+                        <circle cx="18" cy="6" r="2.2" />
+                        <path d="M7.6 16.6 16.4 7.4" />
+                      </svg>
+                      <span class="demo-tool-label">Add member</span>
+                    </button>
+                    <button class="demo-tool" type="button" data-tool="joint"
+                            aria-label="Add joint" aria-pressed="false" title="Add joint">
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <circle cx="12" cy="12" r="7" />
+                        <path d="M12 8.5v7M8.5 12h7" />
+                      </svg>
+                      <span class="demo-tool-label">Add joint</span>
+                    </button>
+                  </div>
+                  <svg class="demo-svg" viewBox="0 0 800 480" role="group" tabindex="0"
+                       aria-label="Live truss editor: a 40 centimetre balsa arch bridge. Use Select, Add member and Add joint to reshape it; the solver updates as you edit."
+                       aria-describedby="demo-keys">
+                    <g class="demo-site" aria-hidden="true">
+                      <path class="demo-water" d="M0 386h800v94H0Z" />
+                      <g class="demo-ripples">
+                        <path d="M104 410h132M568 410h130M152 438h180M516 440h138M68 464h194M552 464h170M330 424h94" />
+                      </g>
+                      <path class="demo-bank" d="M0 332h38l20 14 14 34-12 30-28 32H0Z" />
+                      <path class="demo-bank" d="M800 332h-38l-20 14-14 34 12 30 28 32h32Z" />
+                      <path class="demo-bank-lines" d="M38 332 58 346 72 380 60 410 32 442M762 332 742 346 728 380 740 410 768 442" />
+                      <rect class="demo-abutment" x="22" y="342" width="68" height="52" rx="2" />
+                      <rect class="demo-abutment" x="710" y="342" width="68" height="52" rx="2" />
+                    </g>
+                    <g class="demo-anno" aria-hidden="true">
+                      <path class="demo-dim" d="M60 178v14M740 178v14M60 185h680" />
+                      <text class="demo-dim-label" x="400" y="166" text-anchor="middle">40 cm span</text>
+                    </g>
+                    <g data-layer="road"></g>
+                    <g data-layer="members"></g>
+                    <g data-layer="joints"></g>
+                    <g class="demo-supports" aria-hidden="true">
+                      <path class="demo-support" d="M60 320 48 342H72Z" />
+                      <path class="demo-support" d="M740 320 728 336H752Z" />
+                      <circle class="demo-roller" cx="733" cy="340" r="4" />
+                      <circle class="demo-roller" cx="747" cy="340" r="4" />
+                    </g>
+                    <g data-layer="load"></g>
+                    <g data-layer="hits"></g>
+                    <g data-layer="overlay" class="demo-overlay"></g>
+                  </svg>
+                  <p class="sr-only" id="demo-keys">Use the arrow keys to move between sticks and Enter to pick one. Delete removes selected sticks. Drag a joint to move it, or drag the background to box several. Ctrl+Z undoes an edit.</p>
+                  <p class="sr-only" data-live aria-live="polite"></p>
+                </div>
+                <!-- A still of the full designer, not a second editor. The
+                     screenshot is theme-aware like a project card, and the
+                     pane takes no pointer or keyboard input. -->
+                <div class="demo-preview" aria-hidden="true">
+                  <div class="demo-preview-head">
+                    <p class="demo-preview-kicker">The full designer</p>
+                  </div>
+                  <div class="demo-preview-shot">
+                    <img class="shot-light" src="assets/screenshot-light.png" width="2880" height="1554"
+                         alt="" loading="lazy" decoding="async" />
+                    <img class="shot-dark" src="assets/screenshot-dark.png" width="2880" height="1554"
+                         alt="" loading="lazy" decoding="async" />
+                  </div>
+                  <p class="demo-preview-note">A screenshot of the designer, available at bridges.oliverwellstead.com</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <ul class="tags">
+              <li class="tag is-live"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-globe"></use></svg> Live now</li>
+              <li class="tag">Engineering tool</li>
+              <li class="tag">Runs offline</li>
+            </ul>
+            <h3>Balsa Bridge Designer</h3>
+            <p>
+              An interactive editor for model balsa-wood truss bridges, inspired by the
+              ASCE contest software. Draw the truss joint by joint, hang a weight on it, and
+              get a real answer: the load at which the first stick gives way, what bridge
+              weight it cost you — and whether the glue held.
+            </p>
+            <p>
+              The bridge on the left is live: it is the starter truss, solved in miniature
+              as you drag a joint or add a stick. The still on the right is the full
+              designer, complete with balsa sections, glue joints and the build sheet.
+            </p>
+            <ul class="points">
+              <li>
+                <svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-check"></use></svg>
+                <span>Real linear-elastic FEA, solved by the direct stiffness method, with every
+                member's self-weight applied — so a long span feels its own weight.</span>
+              </li>
+              <li>
+                <svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-check"></use></svg>
+                <span>Every glue joint is checked too, at the real angle between the sticks meeting
+                there: a stick can survive while the PVA lets go.</span>
+              </li>
+              <li>
+                <svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-check"></use></svg>
+                <span>Take a build sheet to the bench: a dimensioned elevation to scale, a cut list
+                grouped by identical sticks, and a bill of materials with the glue-up order.</span>
+              </li>
+            </ul>
+            <p class="card-cta">
+              <a class="btn primary" href="https://bridges.oliverwellstead.com/" rel="noopener">
+                Open the designer
+                <svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-arrow"></use></svg>
+              </a>
+              <a class="link-arrow" href="https://github.com/oliverwellstead/balsa-bridge-designer" rel="noopener">
+                Code
+                <svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-arrow"></use></svg>
+              </a>
+            </p>
+          </div>
+        </li>
+
+        <!-- One screenshot, not a light/dark pair: the app's own window is the
+             same picture in either theme, so both themes show this file.
+             `is-wide` gives this card one full row, the same size as the
+             featured card above it. -->
+        <li class="card is-wide">
+          <div class="card-shot">
+            <div class="shot-bar">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              <span class="shot-title">Inkdown — Welcome note</span>
+            </div>
+            <div class="shot-frame">
+              <img src="assets/inkdown-shot.png" width="2880" height="1800" loading="lazy"
+                   decoding="async"
+                   alt="Inkdown with its Welcome to Inkdown note open: the notes sidebar, a page of Markdown prose, a LaTeX integral and an ink ellipse drawn over a heading." />
+            </div>
+          </div>
+          <div class="card-body">
+            <ul class="tags">
+              <li class="tag">Desktop app</li>
+              <li class="tag">Runs offline</li>
+              <li class="tag">Open source</li>
+            </ul>
+            <h3>Inkdown</h3>
+            <p>
+              A local-first mathematical notebook, native on macOS, Windows and Linux.
+              Markdown, LaTeX maths, live function graphs, fourteen chart types, images
+              and vector ink share one continuous, zoomable page.
+            </p>
+            <ul class="points">
+              <li>
+                <svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-check"></use></svg>
+                <span>Every note autosaves to a readable .inkdown file you own,
+                with version history, backups and vault-wide search.</span>
+              </li>
+              <li>
+                <svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-check"></use></svg>
+                <span>No account, no cloud service, no telemetry, and no network needed to
+                write.</span>
+              </li>
+              <li>
+                <svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-check"></use></svg>
+                <span>One document shape across all the editions, so a vault moves between
+                apps without conversion.</span>
+              </li>
+            </ul>
+            <p class="card-cta">
+              <a class="btn primary" href="https://github.com/OliverWellstead/Inkdown" rel="noopener">
+                View the code
+                <svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-arrow"></use></svg>
+              </a>
+            </p>
+          </div>
+        </li>
+
+        <li class="card is-wide">
+          <div class="card-shot">
+            <div class="shot-bar">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              <span class="shot-title">Sophos — New tab</span>
+            </div>
+            <div class="shot-frame">
+              <img src="assets/sophos-shot.jpg" width="2880" height="1800" loading="lazy"
+                   decoding="async"
+                   alt="Sophos Browser on its start page: an icon sidebar, the address bar, the Sophos mark and a search pill for DuckDuckGo over a dark blue gradient." />
+            </div>
+          </div>
+          <div class="card-body">
+            <ul class="tags">
+              <li class="tag">macOS</li>
+              <li class="tag">Open source</li>
+            </ul>
+            <h3>Sophos</h3>
+            <p>
+              A deliberately small, fast browser for macOS, built natively on WKWebView —
+              the same engine Safari uses — in Swift and AppKit. No Electron, no bundled
+              Chromium, no third-party dependencies, no telemetry.
+            </p>
+            <ul class="points">
+              <li>
+                <svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-check"></use></svg>
+                <span>A 2 MB app that puts a window on screen in about 180 ms, because a tab
+                builds its web view only when it has a page to render.</span>
+              </li>
+              <li>
+                <svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-check"></use></svg>
+                <span>Tabs keep their web view once made, so a switch is a visibility flip
+                rather than a reload.</span>
+              </li>
+              <li>
+                <svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-check"></use></svg>
+                <span>Eight search engines plus your own, a draggable sidebar that snaps to an
+                icon rail, and a native start page.</span>
+              </li>
+            </ul>
+            <p class="card-cta">
+              <a class="btn primary" href="https://github.com/OliverWellstead/Sophos" rel="noopener">
+                View the code
+                <svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-arrow"></use></svg>
+              </a>
+            </p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-scene" aria-hidden="true">
+    <svg viewBox="0 0 1440 180" preserveAspectRatio="none" focusable="false"
+         xmlns="http://www.w3.org/2000/svg">
+      <path class="fs-line" d="M0 150h1440" />
+      <path class="fs-line" d="M40 150V118h64v32M112 150V92h52v58M172 150V122h74v28M254 150V78h46v72M308 150V104h66v46M382 150V88h42v62M432 150V120h86v30M526 150V64h52v86M586 150V98h60v52M654 150V116h76v34M738 150V82h46v68M792 150V108h62v42M862 150V70h52v80M922 150V112h50v38M980 150V92h92v58M1080 150V78h44v72M1132 150V118h76v32M1216 150V86h62v64M1286 150V110h58v40M1352 150V74h52v76M1412 150V124h28v26" />
+      <path class="fs-faint" d="M52 128v12M64 128v12M124 102v14M138 102v14M268 88v14M282 88v14M322 114v16M338 114v16M448 130v10M540 74v12M554 74v12M600 108v14M614 108v14M752 92v14M766 92v14M806 118v12M822 118v12M876 80v14M890 80v14M994 102v14M1010 102v14M1146 128v12M1160 128v12M1230 96v14M1244 96v14M1300 120v14M1314 120v14M1366 84v14M1382 84v14" />
+      <path class="fs-water" d="M0 164h1440M0 178h1440M60 184h320M420 186h300M760 184h280M1080 187h280" />
+    </svg>
+  </div>
+  <div class="wrap footer-top">
+    <div class="footer-brand">
+      <img src="assets/coffee-mug.svg" width="26" height="26" alt="" />
+      <p class="footer-word">Oliver Wellstead</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="about.html">About</a>
+      <a href="https://github.com/oliverwellstead" rel="noopener">Code repository</a>
+    </nav>
+  </div>
+  <div class="wrap footer-inner">
+    <p>Copyright (C) 2026 Oliver Wellstead. Published under the MIT licence.</p>
+    <p class="footer-note">
+      <!-- The last of the crew, still on site. He tips his hat if you hover. -->
+      <svg class="footer-hand" viewBox="0 0 44 68" aria-hidden="true" focusable="false">
+        <circle class="head" cx="22" cy="13" r="6" />
+        <path class="hat" d="M14.4 11a7.6 7.6 0 0 1 15.2 0Z" />
+        <path class="hat-brim" d="M11.4 11h21.2" />
+        <path class="body" d="M22 19.5v20" />
+        <path class="arm arm-a" d="M22 24.5 31 32" />
+        <path class="arm arm-b" d="M22 25l-8.6 7.4" />
+        <path class="leg leg-a" d="M22 39.5 15.4 58" />
+        <path class="leg leg-b" d="M22 39.5 28.6 58" />
+      </svg>
+    </p>
+  </div>
+</footer>
+
+<script type="module" src="js/home.js"></script>
+<script type="module" src="js/bridge-demo.js"></script>
+</body>
+</html>
