@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal Portfolio — Oliver Wellstead</title>
+<meta name="description" content="The home page for Oliver Wellstead, includes about, projects and code repo" />
+<meta name="color-scheme" content="light dark" />
+<!-- The browser chrome follows the theme: latte, espresso, and the OS decides
+     which. js/home.js rewrites both once the real theme is known. -->
+<meta name="theme-color" content="#f0e7db" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#17120f" media="(prefers-color-scheme: dark)" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Personal Portfolio — Oliver Wellstead" />
+<meta property="og:description" content="The home page for Oliver Wellstead, includes about, projects and code repo" />
+<!-- One share card for the whole site, drawn in the Latte palette. Open Graph
+     wants an absolute URL; a crawler resolves this one against the page, which
+     is right on any domain this folder is deployed to. -->
+<meta property="og:image" content="assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Personal Portfolio — Hello World, I'm Oliver." />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="assets/coffee-mug.svg" type="image/svg+xml" />
+<!-- Theme resolved BEFORE first paint (no Latte flash), from its own file so the
+     page can ship a strict `script-src 'self'` policy — see `_headers`. -->
+<script src="js/theme-boot.js"></script>
+<!-- One stylesheet for the whole site: the coffee palette (Latte default,
+     Espresso dark) followed by the component rules every page shares — see
+     README.md. Projects and About are their own pages and link the same file. -->
+<link rel="stylesheet" href="home.css" />
+</head>
+<body class="is-home">
+
+<!-- ============ Icon set ============ -->
+<!-- Every glyph is a drawn vector, never an emoji: one inline sprite of
+     <symbol>s, stroke-only and painted with currentColor (see the `.ico` rules
+     in home.css), so the icons follow the active theme like any other text and
+     need no second copy for Espresso. Use one as:
+       <svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-name"></use></svg> -->
+<svg class="icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="ico-arrow" viewBox="0 0 24 24">
+    <path d="M4.5 12h14" />
+    <path d="M12.8 6.3 18.5 12l-5.7 5.7" />
+  </symbol>
+  <symbol id="ico-check" viewBox="0 0 24 24">
+    <path d="M4.8 12.6 9.6 17.4 19.2 6.8" />
+  </symbol>
+  <symbol id="ico-globe" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.6" />
+    <path d="M3.4 12h17.2" />
+    <path d="M12 3.4c2.5 2.7 3.7 5.7 3.7 8.6s-1.2 5.9-3.7 8.6c-2.5-2.7-3.7-5.7-3.7-8.6S9.5 6.1 12 3.4Z" />
+  </symbol>
+  <symbol id="ico-person" viewBox="0 0 24 24">
+    <circle cx="12" cy="8.4" r="3.7" />
+    <path d="M4.8 20.4c0-3.6 3.2-6.1 7.2-6.1s7.2 2.5 7.2 6.1" />
+  </symbol>
+  <symbol id="ico-moon" viewBox="0 0 24 24">
+    <path d="M20.5 14.6A8.8 8.8 0 0 1 9.4 3.5a8.8 8.8 0 1 0 11.1 11.1Z" />
+  </symbol>
+  <symbol id="ico-sun" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="4.2" />
+    <path d="M12 2.6v2.5M12 18.9v2.5M2.6 12h2.5M18.9 12h2.5M5.4 5.4 7.1 7.1M16.9 16.9l1.7 1.7M18.6 5.4 16.9 7.1M7.1 16.9l-1.7 1.7" />
+  </symbol>
+</svg>
+
+<!-- Slow light behind everything, and a film-grain overlay: both pure
+     decoration, so they are hidden from assistive tech and never take a click. -->
+<div class="atmosphere" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html">
+      <!-- The mark is a file, not a sprite glyph: it carries its own tile and
+           ink so the tab strip and the bar show exactly the same drawing, and
+           it is the page's favicon too (assets/coffee-mug.svg). Alt is empty
+           because the name beside it already says who this is. -->
+      <img src="assets/coffee-mug.svg" width="26" height="26" alt="" />
+      <span>Oliver Wellstead</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="about.html">About</a>
+      <button class="themebtn" id="themeBtn" type="button" aria-pressed="false" title="Dark theme">
+        <svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-moon"></use></svg> Dark theme
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ Hero: the title card ============ -->
+  <!-- The heading is two typed lines. `data-text` is what js/home.js writes in;
+       the text inside the tag is what a reader without JavaScript sees, so the
+       finished heading is always there. Line one wears `.line-mono` — the code
+       face — and line two stays in the display face.
+
+       The projects and the story live on their own pages, reached with the
+       buttons below (and from the bar above). The note under the hero is the
+       one block after it. -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Personal Portfolio</p>
+        <h1 class="hero-title">
+          <span class="line line-mono"><span class="typed" data-text="Hello World...">Hello World...</span></span>
+          <span class="line"><span class="typed" data-text="I'm Oliver!">I'm Oliver!</span></span>
+        </h1>
+        <p class="lead">
+          A high-school student and developer in regional Western Australia, studying engineering & building web based applications to make life easier
+        </p>
+        <p class="cta">
+          <a class="btn primary" href="projects.html">
+            See my projects
+            <svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-arrow"></use></svg>
+          </a>
+          <a class="btn" href="about.html">About me</a>
+          <a class="link-arrow" href="https://github.com/oliverwellstead" rel="noopener">
+            Code repository
+            <svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-arrow"></use></svg>
+          </a>
+        </p>
+      </div>
+    </div>
+
+    
+
+    <!-- A single steel arch over the water, sitting on the hero's own baseline
+         and running off the section's bottom edge. The spandrel is K-braced —
+         a post at every panel point, two diagonals from each post's midpoint
+         down to its neighbouring deck points. Pure scenery: hidden from
+         assistive tech, never clickable, dropped on narrow screens, and faded
+         out towards the copy on its left so it never crosses a word.
+
+         Behind it, a city four banks deep: a haze of low blocks on the horizon,
+         a pale far bank, a nearer row of towers, and the bank the bridge lands
+         on — same pen, each layer a little heavier than the one behind it, so
+         the depth is read rather than stated. The banks climb: the front row
+         carries the only crowns, roof plant and window lines, and its tall
+         cluster stands well above the arch. Every bank is masked at its own
+         horizon, which lets the layers settle at different speeds as the page
+         scrolls (js/home.js) without a building ever floating off its shore —
+         the near bank drops the furthest, so the skyline visibly trails the
+         bridge rather than riding out of the hero with it.
+         Each building is its own group (`--i` for the stagger) so the city rises
+         out of the bank one block at a time instead of stroking on. The frame is
+         tall enough that the tallest spire sits near the bar rather than halfway
+         down the screen — the bridge itself is untouched by that, because the
+         drawing is anchored to its deck, not to its top. -->
+    <div class="hero-bridge" aria-hidden="true">
+      <svg viewBox="0 -470 1200 870" data-apex="-442" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- One shoreline for the whole city, drawn on the deck's lower chord.
+               The mask is pinned there, so a bank can slide on scroll without a
+               building ever lifting off the ground: what moves is how much of a
+               tower stands above the horizon, never whether it stands on it. -->
+          <mask id="city-bank" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="-510" width="1400" height="778">
+            <rect x="0" y="-510" width="1400" height="778" fill="#fff" />
+          </mask>
+        </defs>
+        <g class="bridge-city">
+          <g mask="url(#city-bank)">
+            <g class="city-layer city-haze" data-speed="0.05">
+              <g class="city-b"><path class="city-o" pathLength="1" d="M430 268V214H500V268" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M506 268V196H568V268" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M574 268V206H652V268" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M658 268V182H716V268" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M722 268V192H796V268" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M802 268V176H866V268" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M872 268V188H948V268" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M954 268V170H1020V268" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M1026 268V184H1098V268" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M1104 268V166H1168V268" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M1174 268V178H1254V268" /></g>
+            </g>
+          </g>
+          <g mask="url(#city-bank)">
+            <g class="city-layer city-far" data-speed="0.08">
+              <g class="city-b"><path class="city-o" pathLength="1" d="M470 268V172H522V268" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M528 268V150H592V268" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M598 268V164H646V268" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M652 268V132H722V268" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M728 268V148H784V268" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M790 268V124H852V268" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M858 268V140H912V268" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M918 268V118H976V268" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M982 268V132H1048V268" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M1054 268V110H1114V268" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M1120 268V124H1190V268" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M1196 268V104H1248V268" /></g>
+            </g>
+          </g>
+          <g mask="url(#city-bank)">
+            <g class="city-layer city-mid" data-speed="0.12">
+              <g class="city-b"><path class="city-o" pathLength="1" d="M590 268V104H648V268" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M654 268V84H704V268" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M710 268V60H772V268" /><path class="city-d" pathLength="1" d="M741 60v-18M737 42h8" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M778 268V126H786V96H824V126H832V268" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M838 268V44H886V268" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M892 268V72H952V268" /><path class="city-d" pathLength="1" d="M922 72v-18M918 54h8" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M958 268V58H966V28H1002V58H1010V268" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M1016 268V50H1074V268" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M1080 268V18H1134V268" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M1140 268V40H1202V268" /><path class="city-d" pathLength="1" d="M1171 40v-18M1167 22h8" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M1208 268V26H1256V268" /></g>
+            </g>
+          </g>
+          <g mask="url(#city-bank)">
+            <g class="city-layer city-near" data-speed="0.28">
+              <g class="city-b"><path class="city-o" pathLength="1" d="M636 268V-12H688V268" /><path class="city-d" pathLength="1" d="M648 12h28M648 52h28M648 92h28M648 132h28M648 172h28M648 212h28M646 -12v-9H674v9" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M696 268V-30H704V-62H746V-30H754V268" /><path class="city-d" pathLength="1" d="M708 -38h34M708 8h34M708 54h34M708 100h34M708 146h34M708 192h34M708 238h34" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M760 268V18H806V268" /><path class="city-d" pathLength="1" d="M772 42h22M772 80h22M772 118h22M772 156h22M772 194h22M772 232h22M770 18v-9H792v9" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M812 268V-72H820V-104H860V-72H868V268" /><path class="city-d" pathLength="1" d="M824 -80h32M824 -36h32M824 8h32M824 52h32M824 96h32M824 140h32M824 184h32M824 228h32" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M874 268V-158H922V268" /><path class="city-d" pathLength="1" d="M886 -134h24M886 -92h24M886 -50h24M886 -8h24M886 34h24M886 76h24M886 118h24M886 160h24M886 202h24M886 244h24M898 -158V-176M894 -176h8" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M930 268V-58H974V268" /><path class="city-d" pathLength="1" d="M942 -34h20M942 2h20M942 38h20M942 74h20M942 110h20M942 146h20M942 182h20M942 218h20M952 -58v-22" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M982 268V44H990V-292H1002V-408H1028V-292H1040V44H1048V268" /><path class="city-d" pathLength="1" d="M1004 -272h22M1004 -238h22M1004 -204h22M1004 -170h22M1004 -136h22M1004 -102h22M1004 -68h22M1004 -34h22M1004 0h22M1004 34h22M1004 68h22M1004 102h22M1004 136h22M1004 170h22M1004 204h22M1004 238h22M1015 -408V-442M1011 -442h9" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M1054 268V-204H1062V-236H1098V-204H1106V268" /><path class="city-d" pathLength="1" d="M1066 -212h28M1066 -164h28M1066 -116h28M1066 -68h28M1066 -20h28M1066 28h28M1066 76h28M1066 124h28M1066 172h28M1066 220h28" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M1112 268V-118H1166V268" /><path class="city-d" pathLength="1" d="M1124 -94h30M1124 -54h30M1124 -14h30M1124 26h30M1124 66h30M1124 106h30M1124 146h30M1124 186h30M1124 226h30M1131 -118v-9M1147 -118v-9M1127 -127V-142H1151V-127M1127 -142L1139 -148L1151 -142" /></g>
+              <g class="city-b"><path class="city-o" pathLength="1" d="M1172 268V-244H1184V-302H1218V-244H1230V268" /><path class="city-d" pathLength="1" d="M1188 -198h26M1188 -154h26M1188 -110h26M1188 -66h26M1188 -22h26M1188 22h26M1188 66h26M1188 110h26M1188 154h26M1188 198h26M1188 242h26" /></g>
+            </g>
+          </g>
+        </g>
+        <g class="bridge-rail">
+          <path pathLength="1" d="M0 236h1200" />
+          <path pathLength="1" d="M30 236v18M90 236v18M150 236v18M210 236v18M270 236v18M330 236v18M390 236v18M450 236v18M510 236v18M570 236v18M630 236v18M690 236v18M750 236v18M810 236v18M870 236v18M930 236v18M990 236v18M1050 236v18M1110 236v18M1170 236v18" />
+        </g>
+        <g class="bridge-deck">
+          <path pathLength="1" d="M0 254h1200" />
+          <path pathLength="1" d="M0 268h1200" />
+        </g>
+        <g class="bridge-arch">
+          <path pathLength="1" d="M110 254Q600 -58 1090 254" />
+        </g>
+        <g class="bridge-web">
+          <path pathLength="1" d="M200 204V254M300 158V254M400 126V254M500 106V254M700 106V254M800 126V254M900 158V254M1000 204V254" />
+          <path pathLength="1" d="M300 205L200 254M300 205L400 254M400 189L300 254M400 189L500 254M500 179L400 254M500 179L600 254M700 179L600 254M700 179L800 254M800 189L700 254M800 189L900 254M900 205L800 254M900 205L1000 254" />
+        </g>
+        <g class="bridge-piers">
+          <path pathLength="1" d="M88 254H132L142 308H78Z" />
+          <path pathLength="1" d="M1068 254H1112L1122 308H1058Z" />
+        </g>
+        <g class="bridge-water">
+          <path pathLength="1" d="M0 336h1200" />
+          <path pathLength="1" d="M0 352h1200" />
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============ The note under the hero ============ -->
+  <!-- The latte is decoration, so the whole drawing is hidden from assistive
+       tech; the heading and copy carry the section. The copy column is the
+       reserved text: replace or extend these blocks without touching the
+       drawing. The pour, heart and steam are CSS only, and stop under
+       `prefers-reduced-motion`. -->
+  <section class="mugstory" aria-labelledby="mugstory-title">
+    <!-- The sheet the room is drawn on: just a frame and its corner ticks,
+         with no title block, datum marks or dimension text to read as clutter.
+         The room itself is built in CSS inside the note's own grid (below), so
+         the drawing cannot drift away from the words. Scenery, so it is hidden
+         from assistive tech and takes no clicks. -->
+    <div class="shopframe" aria-hidden="true">
+      <div class="shopframe-grid"></div>
+      <svg class="shopframe-svg" viewBox="0 0 1440 760" preserveAspectRatio="none"
+           focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <g class="shop-sheet">
+          <path d="M16 16h1408v728H16Z" />
+          <path d="M16 52V16h36M1388 16h36v36M1424 708v36h-36M52 744H16v-36" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="wrap mugstory-inner">
+      <!-- The room around the note: a blueprint elevation of the coffee house,
+           drawn in the same pen as the bridge above. It repeats the page's own
+           two-column grid, so the pair of arches always springs from the same
+           line, crowns at the same height, and frames its whole column — the
+           latte in one bay, the copy in the other, a slim pier between them.
+           Being a grid rather than a fixed drawing, it follows the columns at
+           every width and never runs a pier through a word. -->
+      <div class="shop-rooms" aria-hidden="true">
+        <div class="shop-bay"><span class="shop-arch"></span></div>
+        <div class="shop-pier"></div>
+        <div class="shop-bay"><span class="shop-arch"></span></div>
+      </div>
+
+      <div class="mugstory-art" aria-hidden="true">
+        <svg class="mugstory-mug" viewBox="0 0 360 320" focusable="false"
+             xmlns="http://www.w3.org/2000/svg">
+          <!-- The ceramic is lit rather than flat: one vertical gradient for the
+               cup and one for the saucer, both built from palette tokens so the
+               cup belongs to Latte and to Espresso without a second drawing. -->
+          <defs>
+            <linearGradient id="mug-ceramic" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" class="mug-stop-hi" />
+              <stop offset=".58" class="mug-stop-mid" />
+              <stop offset="1" class="mug-stop-lo" />
+            </linearGradient>
+            <linearGradient id="mug-saucer" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" class="mug-stop-hi" />
+              <stop offset="1" class="mug-stop-lo" />
+            </linearGradient>
+          </defs>
+          <ellipse class="mug-shadow" cx="180" cy="292" rx="96" ry="9" />
+          <ellipse class="mug-saucer" cx="180" cy="276" rx="104" ry="16" />
+          <ellipse class="mug-saucer-inner" cx="180" cy="273" rx="66" ry="8" />
+
+          <!-- The handle sits behind the cup's fill, so its two ends disappear
+               into the wall instead of stopping on top of it. -->
+          <path class="mug-handle" d="M243 172c31 0 47 19 47 42s-17 41-60 41" />
+          <path class="mug-body" d="M114 146h132l-10 98c-1 13-11 22-24 22h-64c-13 0-23-9-24-22Z" />
+          <ellipse class="mug-rim" cx="180" cy="146" rx="66" ry="14" />
+          <ellipse class="mug-coffee" cx="180" cy="146" rx="54" ry="9" />
+          <ellipse class="mug-foam" cx="180" cy="146" rx="44" ry="6.6" />
+          <path class="mug-crema" d="M152 147c12-5 25-6 38-2" />
+          <path class="mug-glint" d="M132 176c-2 24 2 51 9 66" />
+
+          <!-- Latte art: the stream lands in the middle, the heart sits on the
+               crema, and three rings keep spreading out from the pour. -->
+          <g class="latte-rings">
+            <ellipse class="latte-ring" cx="180" cy="146" rx="19" ry="3.2" />
+            <ellipse class="latte-ring" cx="180" cy="146" rx="14" ry="2.4" />
+            <ellipse class="latte-ring" cx="180" cy="146" rx="9" ry="1.8" />
+          </g>
+          <!-- A tilted milk jug. The rotation is a presentation attribute, so
+               the body, handle and milk top tilt together; the stream is a
+               separate path, free to fall straight into the cup. -->
+          <g class="milk-jug" transform="rotate(24 100 92)">
+            <path class="jug-body" d="M58 56c0-12 10-21 22-21h30c12 0 22 9 22 21v29c0 13-10 23-22 23H80c-12 0-22-10-22-23Z" />
+            <ellipse class="jug-milk" cx="95" cy="35" rx="21" ry="5.5" />
+            <ellipse class="jug-rim" cx="95" cy="35" rx="21" ry="5.5" />
+            <path class="jug-spout" d="M112 35c13 1 25 7 34 17l-21 5c-2-7-7-13-15-17Z" />
+            <path class="jug-handle" d="M58 62c-15 3-17 23-4 31" />
+          </g>
+          <path class="milk-shadow" d="M157 75c9 20 16 43 23 69" />
+          <path class="milk-stream" d="M157 75c9 20 16 43 23 69" />
+
+          <!-- The heart is drawn last, over the point where the stream meets
+               the crema, so its shape stays crisp and the foam reads first. -->
+          <g class="latte-art" transform="translate(180 146) scale(1.3 .68)">
+            <path class="latte-heart" d="M0 9C-8 3-13-1-13-6-13-10-9-12-6-10-3-8-1-5 0-3 1-5 3-8 6-10 9-12 13-10 13-6 13-1 8 3 0 9Z" />
+            <circle class="latte-fleck" cx="-17" cy="3" r="1.3" />
+            <circle class="latte-fleck" cx="17" cy="2" r="1.1" />
+          </g>
+
+          <g class="mug-steam">
+            <path class="steam" d="M222 136c-9-12 8-18-1-31s-2-22 7-30" />
+            <path class="steam" d="M238 144c-8-11 7-17-1-28s-2-21 7-29" />
+          </g>
+        </svg>
+      </div>
+      <div class="mugstory-copy">
+        <p class="eyebrow">A note from me...</p>
+        <h2 class="mugstory-title" id="mugstory-title">There's more brewing.</h2>
+        <p class="mugstory-lead">
+          I am always working on new projects so feel free to check again later to see what i've made.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-scene" aria-hidden="true">
+    <svg viewBox="0 0 1440 180" preserveAspectRatio="none" focusable="false"
+         xmlns="http://www.w3.org/2000/svg">
+      <path class="fs-line" d="M0 150h1440" />
+      <path class="fs-line" d="M40 150V118h64v32M112 150V92h52v58M172 150V122h74v28M254 150V78h46v72M308 150V104h66v46M382 150V88h42v62M432 150V120h86v30M526 150V64h52v86M586 150V98h60v52M654 150V116h76v34M738 150V82h46v68M792 150V108h62v42M862 150V70h52v80M922 150V112h50v38M980 150V92h92v58M1080 150V78h44v72M1132 150V118h76v32M1216 150V86h62v64M1286 150V110h58v40M1352 150V74h52v76M1412 150V124h28v26" />
+      <path class="fs-faint" d="M52 128v12M64 128v12M124 102v14M138 102v14M268 88v14M282 88v14M322 114v16M338 114v16M448 130v10M540 74v12M554 74v12M600 108v14M614 108v14M752 92v14M766 92v14M806 118v12M822 118v12M876 80v14M890 80v14M994 102v14M1010 102v14M1146 128v12M1160 128v12M1230 96v14M1244 96v14M1300 120v14M1314 120v14M1366 84v14M1382 84v14" />
+      <path class="fs-water" d="M0 164h1440M0 178h1440M60 184h320M420 186h300M760 184h280M1080 187h280" />
+    </svg>
+  </div>
+  <div class="wrap footer-top">
+    <div class="footer-brand">
+      <img src="assets/coffee-mug.svg" width="26" height="26" alt="" />
+      <p class="footer-word">Oliver Wellstead</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="about.html">About</a>
+      <a href="https://github.com/oliverwellstead" rel="noopener">Code repository</a>
+    </nav>
+  </div>
+  <div class="wrap footer-inner">
+    <p class="footer-note">
+      <!-- The last of the crew, still on site. He tips his hat if you hover. -->
+      <svg class="footer-hand" viewBox="0 0 44 68" aria-hidden="true" focusable="false">
+        <circle class="head" cx="22" cy="13" r="6" />
+        <path class="hat" d="M14.4 11a7.6 7.6 0 0 1 15.2 0Z" />
+        <path class="hat-brim" d="M11.4 11h21.2" />
+        <path class="body" d="M22 19.5v20" />
+        <path class="arm arm-a" d="M22 24.5 31 32" />
+        <path class="arm arm-b" d="M22 25l-8.6 7.4" />
+        <path class="leg leg-a" d="M22 39.5 15.4 58" />
+        <path class="leg leg-b" d="M22 39.5 28.6 58" />
+      </svg>
+      2026, Oliver Wellstead
+    </p>
+  </div>
+</footer>
+
+<script type="module" src="js/home.js"></script>
+</body>
+</html>

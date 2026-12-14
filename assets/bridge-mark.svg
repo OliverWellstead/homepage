@@ -1,0 +1,27 @@
+<!-- Balsa Bridge Designer mark — the app's arch-bridge glyph on a coffee tile.
+     Used by the README and as the favicon.
+     The in-app chrome draws the same bridge outline from the sprite in
+     index.html instead of loading this file, so the two never need to agree on
+     anything but the shape.
+
+     The presentation attributes are the Latte colours AND the fallback: they
+     are what a browser that ignores the media query (or the <style> element
+     entirely) renders, so the mark can never come out unpainted. The rule below
+     only ever overrides them. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Balsa Bridge Designer">
+  <rect class="mark-tile" width="96" height="96" rx="22" fill="#8a5524" />
+  <g class="mark-glyph" fill="none" stroke="#f7efe4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 66h68" />
+    <path d="M20 66A28 28 0 0 1 76 66" />
+    <path d="M34 66V41.8M48 66V38M62 66V41.8" />
+  </g>
+  <!-- A tab is chrome, not a page: it has no access to the app's theme choice,
+       only to the OS preference, so that is what it follows — the same default
+       the app itself uses before anything is saved. -->
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .mark-tile { fill: #d69a5e; }
+      .mark-glyph { stroke: #2a1a0c; }
+    }
+  </style>
+</svg>
