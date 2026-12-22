@@ -23,15 +23,15 @@ modules, with no build step and no dependencies.
 
 ## Deploy it
 
-This folder is its own GitHub repository, `OliverWellstead/homepage`, and its
-own Cloudflare Pages project. The repository root is the site root, so the pages
-land at a domain root rather than under `/homepage/`.
+This folder is its own GitHub repository, `OliverWellstead/homepage`, and it is
+served by the Cloudflare Worker `home` as static assets at
+[oliverwellstead.com](https://oliverwellstead.com). The repository root is the
+site root, so the pages land at a domain root rather than under `/homepage/`.
 
-- **Dashboard:** Pages → *Create project* → connect
-  `OliverWellstead/homepage` → framework preset **None**, build command
-  **(empty)**, build output directory **`/`**.
-- **CLI:** `npx wrangler pages deploy . --project-name homepage`, after
-  `npx wrangler login` once.
+- **CLI:** `npx wrangler deploy`, after `npx wrangler login` once.
+- `wrangler.jsonc` names the worker (`home`) and points its assets at the repo
+  root. `.assetsignore` keeps the repo files (README, tests, config) off the
+  public site.
 
 `_headers` (a verbatim copy of the designer's) applies the strict
 content-security policy to every route. It only works because the pages have no
