@@ -3,7 +3,6 @@
 .assetsignore
 .wrangler
 README.md
-LICENSE
 start.sh
 tests
 wrangler.jsonc
