@@ -58,6 +58,62 @@
     <circle cx="12" cy="12" r="4.2" />
     <path d="M12 2.6v2.5M12 18.9v2.5M2.6 12h2.5M18.9 12h2.5M5.4 5.4 7.1 7.1M16.9 16.9l1.7 1.7M18.6 5.4 16.9 7.1M7.1 16.9l-1.7 1.7" />
   </symbol>
+  <!-- One mark per project, drawn in the same stroke style as the rest. -->
+  <symbol id="ico-bridge" viewBox="0 0 24 24">
+    <path d="M3 17h18" />
+    <path d="M5 17a7 7 0 0 1 14 0" />
+    <path d="M8.5 17v-6.1M12 17v-7M15.5 17v-6.1" />
+  </symbol>
+  <symbol id="ico-note" viewBox="0 0 24 24">
+    <path d="M6.5 3.5H14l4 4v13H6.5Z" />
+    <path d="M14 3.5v4h4" />
+    <path d="M9.5 12h5M9.5 15.5h5" />
+  </symbol>
+  <symbol id="ico-window" viewBox="0 0 24 24">
+    <rect x="3.5" y="5" width="17" height="14" rx="2" />
+    <path d="M3.5 9h17M6.6 7h.01M9 7h.01" />
+  </symbol>
+  <symbol id="ico-calendar" viewBox="0 0 24 24">
+    <rect x="3.5" y="5" width="17" height="15" rx="2" />
+    <path d="M3.5 10h17M8 3.5v3M16 3.5v3" />
+    <path d="M7.5 13.5h3M13.5 13.5h3M7.5 17h3" />
+  </symbol>
+  <symbol id="ico-draft" viewBox="0 0 24 24">
+    <circle cx="12" cy="8" r="1.6" />
+    <path d="M10.8 9.4 5.5 20M13.2 9.4 18.5 20" />
+    <path d="M6.6 13.6a11 11 0 0 1 10.8 0" />
+  </symbol>
+  <symbol id="ico-cube" viewBox="0 0 24 24">
+    <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9Z" />
+    <path d="m4 7.5 8 4.5 8-4.5M12 12v9" />
+  </symbol>
+  <symbol id="ico-bot" viewBox="0 0 24 24">
+    <rect x="5" y="8" width="14" height="10" rx="2.5" />
+    <path d="M12 4.8V8" />
+    <circle cx="12" cy="3.8" r="1" />
+    <path d="M9 12.5v1.4M15 12.5v1.4" />
+    <path d="M9.5 15.8h5M2.8 12v2.5M21.2 12v2.5" />
+  </symbol>
+  <symbol id="ico-shield" viewBox="0 0 24 24">
+    <path d="M12 3 5 5.8v5.7c0 4.3 2.8 7.5 7 9.5 4.2-2 7-5.2 7-9.5V5.8Z" />
+    <path d="m9 11.8 2.1 2.1 4-4" />
+  </symbol>
+  <symbol id="ico-wifi" viewBox="0 0 24 24">
+    <path d="M3.5 9.5a12.5 12.5 0 0 1 17 0" />
+    <path d="M6.8 13a8 8 0 0 1 10.4 0" />
+    <path d="M10 16.4a3.3 3.3 0 0 1 4 0" />
+    <path d="M12 19.5h.01" />
+  </symbol>
+  <symbol id="ico-spear" viewBox="0 0 24 24">
+    <path d="M4.5 19.5 17.2 7" />
+    <path d="M20 4l-1.2 5.6-4.4-4.4Z" />
+  </symbol>
+  <symbol id="ico-potion" viewBox="0 0 24 24">
+    <path d="M9.5 3.5h5" />
+    <path d="M10.6 3.5v5L6.1 17.2a2 2 0 0 0 1.8 2.8h8.2a2 2 0 0 0 1.8-2.8l-4.5-8.7v-5" />
+    <path d="M7.8 15.2h8.4" />
+    <path d="M10.6 18h.01M13.4 17.6h.01" />
+  </symbol>
 </svg>
 
 <!-- Slow light behind everything, and a film-grain overlay: both pure
@@ -220,7 +276,7 @@
               <li class="tag">Engineering tool</li>
               <li class="tag">Runs offline</li>
             </ul>
-            <h3>Balsa Bridge Designer</h3>
+            <h3 class="card-title"><span class="card-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-bridge"></use></svg></span>Balsa Bridge Designer</h3>
             <p>
               An interactive editor for model balsa-wood truss bridges, inspired by the
               ASCE contest software. Draw the truss joint by joint, hang a weight on it, and
@@ -284,7 +340,7 @@
               <li class="tag">Runs offline</li>
               <li class="tag">Open source</li>
             </ul>
-            <h3>Inkdown</h3>
+            <h3 class="card-title"><span class="card-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-note"></use></svg></span>Inkdown</h3>
             <p>
               A local-first mathematical notebook, native on macOS, Windows and Linux.
               Markdown, LaTeX maths, live function graphs, fourteen chart types, images
@@ -333,7 +389,7 @@
               <li class="tag">macOS</li>
               <li class="tag">Open source</li>
             </ul>
-            <h3>Sophos</h3>
+            <h3 class="card-title"><span class="card-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-window"></use></svg></span>Sophos</h3>
             <p>
               A deliberately small, fast browser for macOS, built natively on WKWebView —
               the same engine Safari uses — in Swift and AppKit. No Electron, no bundled
@@ -383,7 +439,7 @@
               <li class="tag">Desktop app</li>
               <li class="tag">Runs offline</li>
             </ul>
-            <h3>Chalk</h3>
+            <h3 class="card-title"><span class="card-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-calendar"></use></svg></span>Chalk</h3>
             <p>
               An extremely fast, lightweight calendar for macOS with a school timetable
               manager. The calendar engine is Rust and the interface is SwiftUI — no
@@ -434,7 +490,7 @@
               <li class="tag">Runs offline</li>
               <li class="tag">Open source</li>
             </ul>
-            <h3>DraftCAD</h3>
+            <h3 class="card-title"><span class="card-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-draft"></use></svg></span>DraftCAD</h3>
             <p>
               A browser CAD app: sketch in 2D on a plane you choose, then extrude or
               revolve the profiles into 3D solids. No build step, no dependencies, no
@@ -488,7 +544,7 @@
               <li class="tag">Desktop app</li>
               <li class="tag">Open source</li>
             </ul>
-            <h3>Cinder</h3>
+            <h3 class="card-title"><span class="card-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-cube"></use></svg></span>Cinder</h3>
             <p>
               A native macOS Minecraft launcher, built with SwiftUI and a Rust core. No
               web view, no Node.js and no JavaScript at runtime.
@@ -526,7 +582,7 @@
               <li class="tag">Paper plugin</li>
               <li class="tag">Open source</li>
             </ul>
-            <h3>Obot</h3>
+            <h3 class="card-title"><span class="card-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-bot"></use></svg></span>Obot</h3>
             <p>
               A PvP bot for Minecraft you can duel. It has five difficulty levels, 21 PvP
               kits, arena worlds and it learns from the players it fights.
@@ -564,7 +620,7 @@
               <li class="tag">Paper plugin</li>
               <li class="tag">Open source</li>
             </ul>
-            <h3>ProtectionTrader</h3>
+            <h3 class="card-title"><span class="card-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-shield"></use></svg></span>ProtectionTrader</h3>
             <p>
               A Paper 26.3 plugin that adds a villager who trades two stacks of diamonds
               for a Protection 6 book.
@@ -613,7 +669,7 @@
               <li class="tag">Maps</li>
               <li class="tag">Open source</li>
             </ul>
-            <h3>Signal</h3>
+            <h3 class="card-title"><span class="card-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-wifi"></use></svg></span>Signal</h3>
             <p>
               A crowd-sourced Wi-Fi field atlas. Open the site on any device and it
               measures download speed, latency and jitter, then contributes the result to a
@@ -656,7 +712,7 @@
               <li class="tag">Fabric mod</li>
               <li class="tag">Open source</li>
             </ul>
-            <h3>Spear Swap</h3>
+            <h3 class="card-title"><span class="card-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-spear"></use></svg></span>Spear Swap</h3>
             <p>
               A client-side Fabric mod for Minecraft 26.4 and 26.4.1. One key swaps to
               the fastest reload item, jabs with your Lunge spear, and returns you to the
@@ -694,7 +750,7 @@
               <li class="tag">Fabric mod</li>
               <li class="tag">Open source</li>
             </ul>
-            <h3>Potion Auto Use</h3>
+            <h3 class="card-title"><span class="card-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-potion"></use></svg></span>Potion Auto Use</h3>
             <p>
               A client-side Fabric mod for Minecraft 26.4 and 26.4.1. One key uses
               configured potions from your inventory and restores your slots.
