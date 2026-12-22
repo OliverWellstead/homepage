@@ -128,11 +128,15 @@ One primary button per card: a second action (the code, say) is an
 `<a class="link-arrow">` with the arrow icon, not another button, so the card has
 one thing it is asking the reader to do.
 
-The grid is `auto-fill`, so a new card slots in beside the existing ones with
-no CSS change; only one card carries `is-featured`, so drop that class when you
-copy it. A plain card that should be as big as the featured one takes `is-wide`
-instead: one full row, the shot at its own 16:10 so no picture is cropped, and
-the points three across. Inkdown and Sophos both wear it. Leave the dashed
+The grid is twelve columns wide and a plain card takes half of it, so a new
+card slots in beside the existing ones with no CSS change; only one card
+carries `is-featured`, so drop that class when you copy it. A text-only card
+can take `is-compact` for a third of a row, beside a card with `is-big` for the
+other two thirds, as Obot and ProtectionTrader do beside Cinder and Signal. A
+plain card that should be as big as the featured one takes `is-wide` instead:
+one full row, the shot at its own 16:10 so no picture is cropped, and the
+points three across. Inkdown and Sophos both wear it. Below 900 px every card
+stacks to one full row. Leave the dashed
 `is-soon` card in place until the grid has enough real projects to fill the row
 — it is what makes the empty space read as room rather than as an unfinished
 page.
