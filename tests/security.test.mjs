@@ -36,8 +36,10 @@ const SOURCE = [
 // announce itself with rel="noopener", and nothing else may leave the site.
 const SITE_URLS = [
   'https://bridges.oliverwellstead.com',   // the designer this page indexes
+  'https://signal.oliverwellstead.com',    // Signal, the live Wi-Fi atlas
+  'https://draftcad.pages.dev',            // the DraftCAD browser demo
   'https://github.com/oliverwellstead',    // its source, and the profile
-  'https://github.com/OliverWellstead',    // the Inkdown and Sophos repos
+  'https://github.com/OliverWellstead',    // the project repos
 ];
 const isSiteUrl = (ref) => SITE_URLS.some((u) => ref.startsWith(u));
 const isOutboundLink = (tag, attrs, ref) =>

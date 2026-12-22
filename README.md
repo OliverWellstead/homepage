@@ -252,7 +252,7 @@ the top of that file.
 | `start.sh` | Local server for this folder, on its own port, plus the browser |
 | `_headers` | Cloudflare Pages security headers for every route |
 | `LICENSE` | The MIT licence the site is published under, linked from the About page |
-| `assets/` | The coffee-mug mark, the share card (`og.png`), the single shots for the Inkdown and Sophos cards, and screenshot pairs for project cards (the featured card's old `screenshot-light/dark.png` pair is no longer used) |
+| `assets/` | The coffee-mug mark, the share card (`og.png`), the single shots for the Inkdown, Sophos, Chalk, Cinder, DraftCAD and Signal cards, and screenshot pairs for project cards (the featured card's old `screenshot-light/dark.png` pair is no longer used) |
 
 ## Theme
 
